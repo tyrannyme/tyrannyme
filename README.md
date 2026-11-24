@@ -15,4 +15,6 @@
 
 **[Blossom](https://github.com/tyrannyme/blossom)**: Paint first. Sign in only if you want company. A drawing app for mouse, pen and touch, with live multiplayer for up to eight. No install, no account to start. [blossom.tyranny.me](https://blossom.tyranny.me)
 
+**[ntfy-orange](https://github.com/tyrannyme/ntfy-orange)**: Push notifications to your phone, with no server to run. An ntfy-compatible server on Cloudflare Workers that fits in the free plan. The ntfy app and CLI work with it as-is, and agents can message you over MCP.
+
 <p align="center"><sub><b>SIC SEMPER TYRANNIS</b> · thus always to tyrants, and to every gate that guards nothing</sub></p>
