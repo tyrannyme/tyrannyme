@@ -17,4 +17,6 @@
 
 **[ntfy-orange](https://github.com/tyrannyme/ntfy-orange)**: Push notifications to your phone, with no server to run. An ntfy-compatible server on Cloudflare Workers that fits in the free plan. The ntfy app and CLI work with it as-is, and agents can message you over MCP.
 
+**[Showby](https://github.com/tyrannyme/showby)**: Your agents wait for you, not the other way round. One queue where AI agents show you what they made and ask one question about it, at a pace the queue protects. Each answer goes straight back to the agent that asked. On your machine or your own Cloudflare account, nobody else’s. [showby.tyranny.me](https://showby.tyranny.me)
+
 <p align="center"><sub><b>SIC SEMPER TYRANNIS</b> · thus always to tyrants, and to every gate that guards nothing</sub></p>
