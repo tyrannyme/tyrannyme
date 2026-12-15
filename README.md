@@ -13,7 +13,7 @@ Tyranny makes free tools, mostly for people who work with AI agents. They run on
 
 **[Automedia](https://github.com/tyrannyme/automedia)**: HTML in, video out. A local engine that turns HTML, CSS and JavaScript into stills, animations and video. Everything renders on your own machine. [automedia.tyranny.me](https://automedia.tyranny.me)
 
-**[Blossom](https://github.com/tyrannyme/blossom)**: A drawing app for mouse, pen and touch, with live multiplayer for up to eight. It runs in the browser, and you can start drawing without an account. [blossom.tyranny.me](https://blossom.tyranny.me)
+**[Blossom](https://github.com/tyrannyme/blossom)**: A painting app for mouse, pen and touch, with layers, masks and PSD files. It runs in the browser, needs no account, and keeps your work on your device. [blossom.tyranny.me](https://blossom.tyranny.me)
 
 **[ntfy-orange](https://github.com/tyrannyme/ntfy-orange)**: Push notifications to your phone. An ntfy-compatible server on Cloudflare Workers that fits in the free plan. The ntfy app and CLI work with it as-is, and agents can message you over MCP.
 
