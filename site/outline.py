@@ -5,11 +5,10 @@ Usage:
   python3 outline.py FONT.woff2 TEXT [--weight 500] [--scale 3] [--tracking 0]
 
 Prints an <svg> element with a viewBox and a single path filled with currentColor.
-Needs google-chrome and pdftocairo (poppler). The wordmark uses scale 3 and the
-motto uses scale 2; higher values are more precise and bigger.
+Needs google-chrome and pdftocairo (poppler). The wordmark uses
+scale 3; higher values are more precise and bigger.
 
   python3 outline.py cormorant-normal.woff2 "Tyranny" --scale 3 --tracking 0.01
-  python3 outline.py cormorant-italic.woff2 "Sic semper tyrannis" --scale 2
 
 Cormorant Garamond is in git history at site/public/fonts/:
   git show 353a0b9:site/public/fonts/cormorant-normal.woff2 > /tmp/c.woff2
