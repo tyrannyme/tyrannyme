@@ -18,3 +18,15 @@ Tyranny makes free tools, mostly for people who work with AI agents. They run on
 **[ntfy-orange](https://github.com/tyrannyme/ntfy-orange)**: Push notifications to your phone. An ntfy-compatible server on Cloudflare Workers that fits in the free plan. The ntfy app and CLI work with it as-is, and agents can message you over MCP.
 
 **[Showby](https://github.com/tyrannyme/showby)**: One queue where AI agents show you what they made and ask one question about it. Your answer goes back to the agent that asked. It runs on your machine or your own Cloudflare account. [showby.tyranny.me](https://showby.tyranny.me)
+
+**[CatKit](https://github.com/tyrannyme/catkit)**: A 3D studio you share with your agent. Build asset packs in Blender, review each version and export them with previews and a license. Free, for Linux and Windows. [catkit.tyranny.me](https://catkit.tyranny.me)
+
+**[Autoasset](https://github.com/tyrannyme/autoasset)**: Every game asset you own, in one catalog. It searches the packs you've already downloaded, including the ones still in ZIPs, and shows each one's license. It runs on your computer. [autoasset.tyranny.me](https://autoasset.tyranny.me)
+
+### Smaller ones
+
+- **[Yapper](https://github.com/tyrannyme/yapper)**: Voices for games, in five sizes from 9 KB to 8 MB of plain C.
+- **[Loreproof](https://github.com/tyrannyme/loreproof)**: Keeps a fictional world consistent when many agents write into it.
+- **[Final Fantasy XIV mods](https://github.com/tyrannyme/ffxiv)**: Your phone tells you when the duty pops, and an AI companion that knows your game.
+- **[WoW: Forever addons](https://github.com/tyrannyme/wow)**: Fish with one key, sell your greys and repair by opening a vendor, and play bingo.
+- **[said](https://github.com/tyrannyme/said)**: Search the messages you typed to your agents in T3 Code. For Linux.
