@@ -1,12 +1,9 @@
 /*
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
-  Content-Security-Policy: default-src 'none'; img-src 'self' data:; style-src 'unsafe-inline'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'
+  Content-Security-Policy: default-src 'none'; script-src 'sha256-5UDHbNREdAMmkgzCnnXpVBMucLVo0LiKVWqVvxmVrrA='; img-src 'self' data:; style-src 'unsafe-inline'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'
 /
   Cache-Control: public, max-age=300, stale-while-revalidate=604800
-  Link: </crown-18105297.webp>; rel=preload; as=image; imagesrcset="/crown-18105297.webp 1x, /crown-02671ec5.webp 2x"; fetchpriority=high
-/crown-*
-  Cache-Control: public, max-age=31536000, immutable
 /favicon.png
   Cache-Control: public, max-age=604800
 /apple-touch-icon.png

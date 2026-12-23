@@ -8,116 +8,686 @@
 <link rel="canonical" href="https://tyranny.me/">
 <link rel="icon" href="/favicon.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<meta name="theme-color" content="#faf7f2" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#18171f" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#070709">
+<meta name="color-scheme" content="dark">
 <meta property="og:title" content="Tyranny">
 <meta property="og:description" content="Free, open source tools for people who work with AI agents, and a few for games.">
 <meta property="og:image" content="https://tyranny.me/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@tyrannyme">
 <style>
-:root{color-scheme:light dark;--paper:#faf7f2;--ink:#1f1e2a;--soft:#55536a;--rule:#e7e1d8;--accent:#c8642e;--glow:#efe3ef,#f6e7da 45%}
-@media (prefers-color-scheme:dark){:root{--paper:#18171f;--ink:#efebe4;--soft:#b2aebf;--rule:#2c2a36;--accent:#f0a274;--glow:#2f2a48,#2a2230 50%}}
+:root{color-scheme:dark;--bg:#070709;--ink:#f2f2f5;--soft:#d4d4de;--muted:#b4b4c0;--dim:#9696a4;--hair:#1b1b23;--hair-hi:#2c2c38;--b1:#5c0915;--b2:#8f0f20;--b3:#be142a;--bhi:#e61c32;--btxt:#f55868;--ease:cubic-bezier(.22,1,.36,1)}
 *{box-sizing:border-box}
-body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased;text-size-adjust:100%}
-a{color:inherit}
-a:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:2px}
+html{background:var(--bg);color:var(--ink);scroll-behavior:smooth;color-scheme:dark;overflow-x:hidden;overflow-x:clip}
+body{margin:0;min-height:100vh;background:var(--bg);color:var(--ink);font:400 16px/1.55 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased;-webkit-text-size-adjust:100%;text-size-adjust:100%;overflow-x:hidden;overflow-x:clip}
+a{color:inherit;text-decoration:none;-webkit-tap-highlight-color:transparent}
 svg,img{display:block}
-header{padding:52px 16px 8px;background:radial-gradient(60% 90% at 50% 0%,var(--glow),transparent);text-align:center}
-.crown{width:119px;height:107px;margin:0 auto 14px;filter:drop-shadow(0 12px 14px rgb(31 30 42/.14))}
-h1{margin:0}
-.wordmark{width:150px;height:43px;margin:0 auto}
-main,footer{width:min(472px,100% - 48px);margin:0 auto}
-ul{margin:0;padding:36px 0 12px;list-style:none}
-li{display:grid;grid-template-columns:56px 1fr;gap:18px;align-items:start;padding:20px 0}
-li+li{border-top:1px solid var(--rule)}
-.icon{width:56px;height:56px;overflow:hidden;border-radius:14px;box-shadow:0 1px 2px rgb(0 0 0/.06),0 6px 16px -8px rgb(31 30 42/.35)}
+:focus-visible{outline:2px solid var(--btxt);outline-offset:4px;border-radius:3px}
+.sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;-webkit-clip-path:inset(50%);clip-path:inset(50%);white-space:nowrap;border:0}
+.js-only{display:none}
+.js .js-only{display:inline}
+
+.stage{position:relative;min-height:100vh;isolation:isolate;overflow-x:hidden;overflow-x:clip}
+.pool{position:absolute;inset:0;pointer-events:none;z-index:-1;overflow:hidden}
+.pool svg{width:100%;height:100%}
+
+.dyn{fill:none;vector-effect:non-scaling-stroke;opacity:0;pointer-events:none}
+.dyn.go{will-change:transform,opacity;animation:poolWave var(--d,2.4s) var(--ease) forwards}
+#epWave1,#epWave2{transform-origin:290px 220px}
+@keyframes poolWave{0%{transform:scale(.03);opacity:.95}22%{opacity:.78}100%{transform:scale(1);opacity:0}}
+
+.wake{position:fixed;top:0;left:0;width:38px;height:38px;margin:-19px 0 0 -19px;border-radius:50%;border:1px solid rgba(230,28,50,.32);pointer-events:none;z-index:20;opacity:0;transition:opacity .45s var(--ease)}
+.wake::after{content:"";position:absolute;inset:16px;border-radius:50%;background:var(--bhi);opacity:.72}
+.wake.on{opacity:1;will-change:transform,opacity}
+
+.plumb{position:fixed;right:20px;top:50%;transform:translateY(-50%);height:240px;width:36px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;z-index:15}
+.plumb-line{position:absolute;top:22px;bottom:22px;left:50%;width:1px;background:linear-gradient(180deg,var(--b2),var(--hair-hi) 38%,var(--hair) 76%,var(--b1))}
+.plumb-bead{position:absolute;top:22px;left:50%;width:15px;height:15px;margin:-7.5px 0 0 -7.5px;border-radius:50%;border:1px solid var(--bhi);background:var(--bg);pointer-events:none}
+.plumb-bead::after{content:"";position:absolute;inset:4px;border-radius:50%;background:var(--bhi)}
+.plumb a{position:relative;width:36px;height:44px;display:grid;place-items:center;z-index:1}
+.plumb a::before{content:"";width:4px;height:4px;border-radius:50%;background:var(--hair-hi);transition:background .25s,transform .25s var(--ease)}
+.plumb a:hover::before,.plumb a:focus-visible::before{background:var(--bhi);transform:scale(1.5)}
+@media (max-width:1100px){.plumb{display:none}}
+
+.wrap{width:min(1180px,100% - 76px);margin:0 auto}
+
+.topbar{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px 20px;padding:16px 0 0;font-size:12.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--dim)}
+.nav,.social{display:flex;align-items:center;gap:28px}
+.nav a,.social a{position:relative;display:inline-flex;align-items:center;min-height:44px;transition:color .25s var(--ease)}
+.nav a::after,.social a::after{content:"";position:absolute;left:0;right:0;bottom:10px;height:1px;background:var(--bhi);transform:scaleX(0);transform-origin:left;transition:transform .35s var(--ease)}
+.nav a:hover,.social a:hover,.nav a:focus-visible,.social a:focus-visible{color:var(--ink)}
+.nav a:hover::after,.social a:hover::after{transform:scaleX(1)}
+
+.hero{position:relative;padding:clamp(46px,7.8vh,84px) 0 clamp(30px,4.2vh,48px)}
+.hero-ep{position:absolute;top:-38px;right:-56px;width:min(520px,46vw);aspect-ratio:1;pointer-events:none;z-index:-1;overflow:visible}
+h1{margin:0;line-height:0;position:relative;z-index:1}
+.wordmark{width:min(660px,100%);height:auto;color:var(--ink);overflow:visible}
+
+.meniscus-wrap{position:relative;margin:14px 0 12px;height:40px}
+.js .meniscus-wrap{cursor:crosshair}
+.meniscus-svg{width:100%;height:40px;overflow:visible}
+.meniscus-dot{position:absolute;left:0;top:50%;width:6px;height:6px;margin-top:-3px;border-radius:50%;background:var(--bhi);pointer-events:none}
+.tagline{margin:0;max-width:44ch;font-size:clamp(16px,1.5vw,19px);line-height:1.52;color:#ccccd6;letter-spacing:-.006em;text-wrap:pretty}
+
+.sec{padding:clamp(40px,5.8vh,68px) 0}
+.sec-head{display:flex;align-items:center;gap:14px;margin-bottom:clamp(32px,4.5vh,50px)}
+.sec-dot{width:6px;height:6px;border-radius:50%;background:var(--bhi);flex:none;position:relative}
+.sec-dot::after{content:"";position:absolute;inset:-4px;border-radius:50%;border:1px solid var(--b1)}
+.sec-head h2{margin:0;font-size:12px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--muted)}
+.sec-rule{flex:1;height:1px;background:linear-gradient(90deg,var(--b1),var(--hair-hi) 26%,var(--hair) 68%,transparent)}
+.sec-note{margin:-20px 0 clamp(28px,4.2vh,44px) 20px;max-width:58ch;font-size:15px;color:var(--muted)}
+
+.projects{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:48px 28px}
+.proj{position:relative;display:grid;grid-template-columns:84px minmax(0,1fr);gap:0 26px;align-items:start}
+.proj:nth-child(1){grid-column:1 / 6}
+.proj:nth-child(2){grid-column:7 / 13;margin-top:52px}
+.proj:nth-child(3){grid-column:2 / 7}
+.proj:nth-child(4){grid-column:8 / 13;margin-top:52px}
+.proj:nth-child(5){grid-column:1 / 6}
+.proj:nth-child(6){grid-column:7 / 13;margin-top:52px}
+
+.well{position:relative;width:84px;height:84px;display:grid;place-items:center;flex:none}
+.well-rings{position:absolute;inset:-18px;width:120px;height:120px;pointer-events:none;overflow:visible}
+.well-ring-in{stroke:var(--b2);transform-origin:59px 59px;transition:stroke .35s var(--ease),transform .5s var(--ease)}
+.well-ring-out{stroke:var(--hair-hi);transform-origin:59px 59px;transition:stroke .45s var(--ease),transform .6s var(--ease)}
+.well-arc{stroke:var(--bhi);opacity:.55;transform-origin:59px 59px;transition:opacity .35s var(--ease),transform .6s var(--ease)}
+.well-pulse{stroke:var(--bhi);opacity:0;transform-origin:59px 59px;transform:scale(.62)}
+.proj.ripple .well-pulse,.proj:hover .well-pulse,.proj:focus-within .well-pulse{animation:wellWave 1.15s var(--ease) forwards}
+@keyframes wellWave{0%{transform:scale(.62);opacity:.92}100%{transform:scale(1.56);opacity:0}}
+.proj:hover .well-ring-in,.proj:focus-within .well-ring-in{stroke:var(--bhi);transform:scale(1.04)}
+.proj:hover .well-ring-out,.proj:focus-within .well-ring-out{stroke:var(--b1);transform:scale(1.08)}
+.proj:hover .well-arc,.proj:focus-within .well-arc{opacity:1;transform:rotate(28deg)}
+
+.icon{position:relative;width:48px;height:48px;border-radius:11px;overflow:hidden;transition:transform .45s var(--ease)}
 .icon svg,.icon img{width:100%;height:100%}
-.icon.free{overflow:visible;border-radius:0;box-shadow:none}
-h2{margin:0;font-size:18px;font-weight:600;line-height:1.3}
-li p{margin:2px 0 8px;color:var(--soft)}
-li .links{margin:0;font-size:15px}
-.links a{text-decoration:underline 1.5px var(--accent);text-underline-offset:4px}
-.links a+a{margin-left:18px}
-.small{display:grid;grid-template-columns:1fr 1fr;gap:20px 24px;padding:28px 0 36px;border-top:1px solid var(--rule)}
-.small li{display:block;padding:0;border:0}
-.small a{font-weight:600;text-decoration:underline 1.5px var(--accent);text-underline-offset:4px}
-.small p{margin:4px 0 0;font-size:15px;line-height:1.45}
-footer{display:flex;justify-content:center;padding:12px 0 28px;border-top:1px solid var(--rule);color:var(--soft)}
-.social{display:flex;gap:6px;margin:0}
-.social a{display:grid;place-items:center;width:36px;height:36px;border-radius:8px}
-.social a:hover{color:var(--ink)}
-@media (max-width:480px){header{padding-top:40px}.crown{width:92px;height:83px;margin-bottom:10px}.wordmark{width:124px;height:36px}main,footer{width:calc(100% - 32px)}ul{padding-top:24px}li{grid-template-columns:48px 1fr;gap:14px;padding:16px 0}.icon{width:48px;height:48px;border-radius:12px}.small{grid-template-columns:1fr;gap:16px}}
+.icon.free{border-radius:0;overflow:visible}
+.proj:hover .icon,.proj:focus-within .icon{transform:scale(1.06)}
+
+.proj-body{position:relative;padding-top:10px}
+.proj-meta{display:flex;align-items:center;gap:12px}
+.bridge{width:20px;height:1px;background:var(--b2);flex:none;margin-left:-10px;transition:width .4s var(--ease),background .3s var(--ease)}
+.proj:hover .bridge,.proj:focus-within .bridge{width:30px;background:var(--bhi)}
+.proj-idx{font-size:11.5px;font-variant-numeric:tabular-nums;letter-spacing:.12em;color:var(--dim);transition:color .3s var(--ease)}
+.proj:hover .proj-idx,.proj:focus-within .proj-idx{color:var(--btxt)}
+.proj h3{margin:0;font-size:22px;font-weight:600;letter-spacing:-.02em;line-height:1.2}
+.proj p{margin:9px 0 8px;font-size:15px;color:var(--muted);max-width:38ch;text-wrap:pretty}
+.proj-links{display:flex;flex-wrap:wrap;gap:0 20px;margin:-6px 0 -10px;font-size:14px}
+.proj-links a{display:inline-flex;align-items:center;min-height:44px;text-decoration-line:underline;text-underline-offset:5px}
+.proj-links .site{color:var(--ink);text-decoration-thickness:1.5px;-webkit-text-decoration-color:var(--b2);text-decoration-color:var(--b2);transition:text-decoration-color .25s var(--ease)}
+.proj-links .site:hover,.proj-links .site:focus-visible{-webkit-text-decoration-color:var(--bhi);text-decoration-color:var(--bhi)}
+.proj-links .src{color:var(--dim);text-decoration-thickness:1px;-webkit-text-decoration-color:var(--hair-hi);text-decoration-color:var(--hair-hi);transition:color .25s,text-decoration-color .25s}
+.proj-links .src:hover,.proj-links .src:focus-visible{color:var(--ink);-webkit-text-decoration-color:var(--b2);text-decoration-color:var(--b2)}
+
+.smaller{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px 44px}
+.smaller li{display:grid;grid-template-columns:18px minmax(0,1fr);gap:14px;align-items:start}
+.smaller li:nth-child(3n+2){margin-top:16px}
+.smaller li:nth-child(3n){margin-top:32px}
+.pt{position:relative;width:16px;height:16px;margin-top:4px;display:grid;place-items:center}
+.pt::before{content:"";position:absolute;inset:1px;border-radius:50%;border:1px solid var(--hair-hi);transition:border-color .3s,transform .45s var(--ease)}
+.pt::after{content:"";width:4px;height:4px;border-radius:50%;background:var(--b2);transition:background .25s,transform .35s var(--ease)}
+.smaller li:hover .pt::before,.smaller li:focus-within .pt::before{border-color:var(--bhi);transform:scale(1.42)}
+.smaller li:hover .pt::after,.smaller li:focus-within .pt::after{background:var(--bhi);transform:scale(1.28)}
+.smaller a{display:inline-flex;align-items:center;min-height:44px;margin:-11px 0 -9px;font-size:16px;font-weight:600;line-height:1.3;letter-spacing:-.01em;color:var(--ink);text-decoration-line:underline;text-decoration-thickness:1.5px;-webkit-text-decoration-color:transparent;text-decoration-color:transparent;text-underline-offset:5px;transition:text-decoration-color .25s var(--ease)}
+.smaller a:hover,.smaller a:focus-visible{-webkit-text-decoration-color:var(--bhi);text-decoration-color:var(--bhi)}
+.smaller p{margin:4px 0 0;font-size:14px;line-height:1.48;color:var(--muted);text-wrap:pretty}
+
+.spells{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:36px 42px;align-items:start}
+.spell{position:relative;display:grid;grid-template-columns:36px minmax(0,1fr);gap:0 16px;text-align:left;padding:6px 4px 10px 0;-webkit-tap-highlight-color:transparent}
+.js .spell{cursor:pointer;-webkit-user-select:none;user-select:none}
+.js .spell.blocked .spell-name{-webkit-user-select:text;user-select:text}
+
+@media (min-width:1061px){
+  .spell{grid-column:span 2}
+  .spell:nth-child(3n+2){margin-top:20px}
+  .spell:nth-child(3n){margin-top:40px}
+  .spell:nth-child(3n+1):nth-last-child(2){grid-column:span 3;margin-top:0}
+  .spell:nth-child(3n+1):nth-last-child(2)+.spell{grid-column:span 3;margin-top:24px}
+  .spell:nth-child(3n+1):nth-last-child(4),
+  .spell:nth-child(3n+1):nth-last-child(4)+.spell+.spell{grid-column:span 3;margin-top:0}
+  .spell:nth-child(3n+1):nth-last-child(4)+.spell,
+  .spell:nth-child(3n+1):nth-last-child(4)+.spell+.spell+.spell{grid-column:span 3;margin-top:24px}
+}
+
+.spell-well{position:relative;width:36px;height:36px;margin-top:1px;display:grid;place-items:center}
+.reticle{width:36px;height:36px;overflow:visible}
+.ret-out{stroke:var(--hair-hi);transform-origin:18px 18px;transition:stroke .35s var(--ease),transform .45s var(--ease)}
+.ret-in{stroke:var(--b2);transform-origin:18px 18px;transition:stroke .3s var(--ease),transform .45s var(--ease)}
+.ret-arc{stroke:var(--bhi);opacity:.45;transform-origin:18px 18px;transition:opacity .3s,transform .5s var(--ease)}
+.ret-dot{fill:var(--b3);transform-origin:18px 18px;transition:fill .25s,transform .35s var(--ease)}
+.js .spell:hover .ret-out,.js .spell:focus-visible .ret-out{stroke:var(--b1);transform:scale(1.16)}
+.js .spell:hover .ret-in,.js .spell:focus-visible .ret-in{stroke:var(--bhi);transform:scale(1.06)}
+.js .spell:hover .ret-arc,.js .spell:focus-visible .ret-arc{opacity:1;transform:rotate(35deg)}
+.js .spell:hover .ret-dot,.js .spell:focus-visible .ret-dot{fill:var(--bhi);transform:scale(1.25)}
+.spell.copied .ret-in{stroke:var(--bhi);transform:scale(1.22)}
+.spell.copied .ret-dot{fill:var(--bhi);transform:scale(1.55)}
+
+.spell-wave{position:absolute;top:18px;left:18px;width:24px;height:24px;margin:-12px 0 0 -12px;border-radius:50%;border:1.4px solid var(--bhi);pointer-events:none;opacity:0}
+.spell-wave.go{will-change:transform,opacity;animation:spellWave 1.15s var(--ease) forwards}
+.spell-wave.w2{border-color:var(--b2);border-width:1px}
+.spell-wave.w2.go{animation:spellWave 1.55s var(--ease) .12s forwards}
+@keyframes spellWave{0%{transform:scale(.5);opacity:.95}100%{transform:scale(11);opacity:0}}
+
+.spell-body{position:relative;display:block;min-width:0}
+.spell-name{display:block;font-size:17px;font-weight:600;line-height:1.3;letter-spacing:-.012em;color:var(--ink)}
+.spell-from{display:block;margin-top:3px;font-size:12.5px;color:var(--dim)}
+.spell-desc{display:block;margin:7px 0 0;font-size:14px;line-height:1.5;color:var(--muted);max-width:44ch;text-wrap:pretty}
+.spell-result{display:flex;align-items:baseline;gap:8px;margin:9px 0 0;font-size:13px;line-height:1.42;color:var(--soft);font-variant-numeric:tabular-nums;max-width:44ch}
+.spell-result::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--bhi);flex:none;transform:translateY(-1px)}
+.spell-foot{display:flex;align-items:center;gap:14px;margin-top:11px;min-height:18px;max-width:340px}
+.spell-chord{flex:1;height:1px;position:relative}
+.spell-chord::after{content:"";position:absolute;inset:0;background:var(--b2);transform:scaleX(.22);transform-origin:left;transition:transform .45s var(--ease),background .3s var(--ease)}
+.js .spell:hover .spell-chord::after,.js .spell:focus-visible .spell-chord::after{transform:scaleX(.54);background:var(--bhi)}
+.spell.copied .spell-chord::after{transform:scaleX(1);background:var(--bhi)}
+.spell.blocked .spell-chord::after{transform:scaleX(.54);background:var(--dim)}
+.spell-act{flex:none;font-size:11.5px;line-height:1;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);transition:color .25s var(--ease)}
+.js .spell:hover .spell-act,.js .spell:focus-visible .spell-act{color:var(--ink)}
+.spell.copied .spell-act{color:var(--btxt);font-weight:600}
+.spell.blocked .spell-act{color:var(--soft)}
+
+footer{margin-top:clamp(28px,4.5vh,52px);padding:20px 0 40px}
+.foot-rule{height:1px;margin-bottom:14px;background:linear-gradient(90deg,var(--b1),var(--hair-hi) 30%,transparent 88%)}
+.foot-row{display:flex;align-items:center;justify-content:space-between;gap:16px;font-size:12.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--dim)}
+.foot-brand{display:inline-flex;align-items:center;gap:10px;color:var(--muted);letter-spacing:.16em}
+.foot-brand i{width:5px;height:5px;border-radius:50%;background:var(--b3)}
+.foot-links{display:flex;align-items:center;gap:24px}
+.foot-links a{display:inline-flex;align-items:center;min-height:44px;transition:color .25s}
+.foot-links a:hover,.foot-links a:focus-visible{color:var(--ink)}
+
+@media (max-width:1060px){
+  .wrap{width:min(940px,100% - 48px)}
+  .projects{gap:40px 22px}
+  .proj:nth-child(1),.proj:nth-child(3),.proj:nth-child(5){grid-column:1 / 7}
+  .proj:nth-child(2),.proj:nth-child(4),.proj:nth-child(6){grid-column:7 / 13;margin-top:34px}
+  .smaller{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 32px}
+  .smaller li:nth-child(n){margin-top:0}
+  .smaller li:nth-child(even){margin-top:14px}
+  .spells{grid-template-columns:repeat(2,minmax(0,1fr));gap:30px 36px}
+  .spell:nth-child(even){margin-top:18px}
+  .spell:nth-child(odd):last-child{grid-column:1 / -1;justify-self:center;width:min(100%,440px);margin-top:0}
+}
+@media (max-width:740px){
+  .wrap{width:calc(100% - 32px)}
+  .topbar{padding-top:8px;font-size:11.5px;letter-spacing:.1em}
+  .nav,.social{gap:16px}
+  .hero{padding:36px 0 18px}
+  .hero-ep{top:-24px;right:-16px;width:184px;opacity:1}
+  .meniscus-wrap{margin:10px 0 8px;height:30px}
+  .meniscus-svg{height:30px}
+  .tagline{font-size:15.5px;line-height:1.48}
+  .sec{padding:24px 0}
+  .sec-head{margin-bottom:18px}
+  .sec-note{margin:-10px 0 18px 0;font-size:14px}
+  .projects{grid-template-columns:1fr;gap:20px}
+  .proj:nth-child(n){grid-column:1;margin-top:0}
+  .proj{grid-template-columns:60px minmax(0,1fr);gap:0 16px}
+  .well{width:60px;height:60px}
+  .well-rings{inset:-12px;width:84px;height:84px}
+  .icon{width:38px;height:38px;border-radius:9px}
+  .proj-body{padding-top:4px}
+  .bridge{width:14px;margin-left:-8px}
+  .proj h3{font-size:19px}
+  .proj p{margin:5px 0 6px;font-size:14.5px;line-height:1.45}
+  .smaller{grid-template-columns:1fr;gap:14px}
+  .smaller li:nth-child(n){margin-top:0}
+  .smaller p{font-size:13.5px;line-height:1.42}
+  .spells{grid-template-columns:1fr;gap:16px}
+  .spell:nth-child(n){grid-column:1;margin-top:0}
+  .spell{grid-template-columns:32px minmax(0,1fr);gap:0 14px;padding:4px 0 6px}
+  .spell-well,.reticle{width:32px;height:32px}
+  .spell-wave{top:16px;left:16px}
+  .spell-name{font-size:16px}
+  .spell-desc{margin:4px 0 0;font-size:13.5px;line-height:1.44}
+  .spell-result{margin:7px 0 0;font-size:12.5px}
+  .spell-foot{margin-top:8px}
+  footer{margin-top:20px;padding:14px 0 30px}
+  .foot-rule{margin-bottom:8px}
+  .wake{display:none}
+}
+@media (max-width:380px){
+  .wrap{width:calc(100% - 24px)}
+  .topbar{font-size:11px;letter-spacing:.08em;gap:4px 10px}
+  .nav,.social{gap:12px}
+  .hero-ep{width:152px;right:-12px;top:-18px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .dyn.go,.well-pulse,.spell-wave.go{animation:none!important}
+  .wake{display:none!important}
+  *{transition-duration:.01ms!important}
+}
 </style>
 </head>
 <body>
-<header>
-<img class="crown" src="/crown-18105297.webp" srcset="/crown-18105297.webp 1x,/crown-02671ec5.webp 2x" width="119" height="107" alt="" fetchpriority="high">
-<h1><svg class="wordmark" viewBox="0 0 733 210" role="img" aria-label="Tyranny"><path fill="currentColor" d="m36 11c-9 0-16 3-22 8-5 5-9 13-11 25 0 0-1 0-2 0-1 0-1 0-1 0 0-2 1-5 1-9 0-3 1-7 1-12 0-4 1-8 1-12 0-4 0-7 0-9 0-1 1-2 1-2 1 0 2 1 2 2 0 1 1 2 2 3 1 1 3 1 5 1 2 0 4 1 5 1 13 0 28 0 45 0 11 0 19 0 26 0 6 0 12 0 18 0 5 0 9-1 12-1 2-1 4-3 5-5 0-1 1-1 1-1 1 0 1 0 1 1 0 2 0 5 0 9-1 4-1 9-1 13 0 4 0 8 0 12-1 4-1 7-1 9 0 0 0 0-1 0-1 0-1 0-1 0-1-12-4-21-9-26-5-5-12-7-22-7-5 0-9 0-12 1-3 1-4 2-5 4-1 2-1 5-1 9l0 104c0 4 0 8 1 10 1 2 3 4 6 4 3 1 7 1 13 1 1 0 1 1 1 2 0 1 0 1-1 1-4 0-8 0-13 0-5 0-11 0-17 0-5 0-11 0-16 0-5 0-9 0-14 0 0 0 0 0 0-1 0-1 0-2 0-2 6 0 11 0 14-1 3 0 5-2 6-4 1-2 2-6 2-10l0-104c0-4-1-7-2-9-1-2-2-4-5-4-3-1-7-1-12-1zm0 0m180 49c1 0 1 1 1 2 0 1 0 1-1 1-4 0-8 2-10 5-3 3-6 8-9 14l-26 71c-6 15-11 26-16 35-5 8-10 14-15 17-5 4-11 5-17 5-4 0-7 0-9-2-2-2-4-4-4-7 0-3 1-5 3-6 2-1 3-2 6-2 2 0 5 0 6 1 2 1 3 2 5 3 1 1 3 1 5 1 4 0 7-1 11-4 3-4 6-9 10-17 4-8 8-19 13-32l0 8-36-74c-4-7-6-11-8-13-2-2-4-3-7-3 0 0-1 0-1-1 0-1 1-2 1-2 3 0 5 0 8 1 3 0 6 0 8 0 5 0 10 0 14 0 3-1 7-1 10-1 0 0 1 1 1 2 0 1-1 1-1 1-5 0-8 1-11 2-2 1-2 3 0 7l30 62-6 10 21-61c2-7 3-12 0-15-2-3-7-5-14-5-1 0-1 0-1-1 0-1 0-2 1-2 3 0 7 0 10 1 3 0 7 0 12 0 4 0 6 0 9 0 2-1 4-1 7-1zm0 0m35 26l-1-2c6-7 11-12 14-16 4-4 7-6 10-8 3-1 5-2 8-2 3 0 6 1 9 3 3 2 5 5 5 8 0 2-1 4-2 5-2 2-4 3-7 3-2 0-4-1-5-2-2-2-3-3-5-4-1-1-3-2-5-2-2 0-3 0-4 1-2 1-4 2-6 5-3 2-6 6-11 11zm-23 61c-1 0-1 0-1-1 0-1 0-2 1-2 5 0 9-1 10-3 2-2 3-6 3-12l0-44c0-5-1-8-2-11-1-2-3-3-6-3-1 0-3 0-5 1-2 0-4 1-6 2-1 1-1 0-2-1 0 0 0-1 0-1l28-14c1 0 1 0 2 0 1 0 2 2 4 5 2 3 2 8 2 14l0 52c0 4 1 7 2 10 1 2 3 3 6 4 3 1 8 1 14 1 0 0 1 1 1 2 0 1-1 1-1 1-4 0-8 0-13 0-5 0-11 0-16 0-4 0-8 0-12 0-3 0-7 0-9 0zm0 0m143 1c-1 1-1 1-2 1-2 0-5-2-7-5-2-3-3-8-3-15l0-41c0-9-1-16-3-20-2-4-6-6-10-6-3 0-6 1-9 3-2 2-3 5-4 7-1 3-2 5-3 8 0 2-1 5-2 7-2 2-4 3-7 3-3 0-6-1-7-2-1-2-2-4-2-6 0-3 2-6 4-8 3-3 7-6 12-8 4-3 9-4 14-6 5-1 9-2 13-2 6 0 11 2 14 6 4 4 6 10 6 18l0 41c0 5 0 8 2 11 1 2 3 4 6 4 3 0 6-1 10-3 1 0 1 0 2 1 0 1 0 1-1 1zm-42 1c-6 0-10-2-13-5-3-3-5-7-5-11 0-4 1-7 3-9 2-3 5-5 9-7 3-2 8-4 13-6l26-9 0 3-20 8c-2 1-4 2-6 3-2 2-4 3-5 5-1 1-2 3-2 6 0 4 1 6 4 9 2 2 5 3 9 3 1 0 2 0 4 0 1-1 3-2 5-3l14-8 0 3-16 11c-4 2-7 4-10 5-3 1-6 2-10 2zm0 0m138-2c-1 0-1 0-1-1 0-1 0-2 1-2 5 0 9-1 11-3 1-2 2-6 2-12l0-35c0-9-1-15-5-19-3-5-8-7-15-7-5 0-10 2-16 5-5 3-10 7-13 13l-1-3c6-8 12-15 19-19 6-4 13-7 20-7 9 0 15 3 20 8 4 4 6 11 6 20l0 44c0 6 1 10 3 12 2 2 5 3 11 3 0 0 1 1 1 2 0 1-1 1-1 1-3 0-6 0-10 0-3 0-7 0-11 0-4 0-8 0-12 0-3 0-7 0-9 0zm-61 0c0 0-1 0-1-1 0-1 1-2 1-2 6 0 9-1 11-3 2-2 3-6 3-12l0-44c0-5-1-8-2-11-1-2-3-3-6-3-1 0-3 0-5 1-2 0-4 1-7 2 0 1-1 0-1-1-1 0 0-1 0-1l28-14c0 0 1 0 1 0 1 0 3 2 5 5 1 3 2 8 2 14l0 52c0 6 1 10 3 12 1 2 5 3 10 3 1 0 1 1 1 2 0 1 0 1-1 1-2 0-6 0-9 0-4 0-8 0-12 0-4 0-7 0-11 0-4 0-7 0-10 0zm0 0m180 0c-1 0-1 0-1-1 0-1 0-2 1-2 5 0 9-1 11-3 1-2 2-6 2-12l0-35c0-9-1-15-4-19-4-5-9-7-16-7-5 0-10 2-15 5-6 3-10 7-14 13l-1-3c6-8 13-15 19-19 7-4 13-7 21-7 8 0 14 3 19 8 4 4 7 11 7 20l0 44c0 6 1 10 2 12 2 2 6 3 11 3 1 0 1 1 1 2 0 1 0 1-1 1-3 0-6 0-9 0-4 0-8 0-12 0-4 0-8 0-11 0-4 0-7 0-10 0zm-61 0c0 0 0 0 0-1 0-1 0-2 0-2 6 0 9-1 11-3 2-2 3-6 3-12l0-44c0-5-1-8-2-11-1-2-3-3-6-3-1 0-3 0-5 1-2 0-4 1-7 2 0 1-1 0-1-1 0 0 0-1 0-1l28-14c1 0 1 0 1 0 2 0 3 2 5 5 1 3 2 8 2 14l0 52c0 6 1 10 3 12 1 2 5 3 11 3 0 0 0 1 0 2 0 1 0 1 0 1-3 0-6 0-10 0-4 0-7 0-11 0-4 0-8 0-12 0-4 0-7 0-10 0zm0 0m208-87c0 0 0 1 0 2 0 1 0 1 0 1-4 0-8 2-11 5-3 3-6 8-8 14l-27 71c-5 15-10 26-15 35-5 8-10 14-16 17-5 4-11 5-17 5-3 0-6 0-9-2-2-2-3-4-3-7 0-3 1-5 2-6 2-1 4-2 6-2 3 0 5 0 7 1 1 1 3 2 4 3 2 1 3 1 6 1 4 0 7-1 10-4 4-4 7-9 11-17 3-8 8-19 13-32l0 8-37-74c-3-7-6-11-8-13-1-2-4-3-6-3-1 0-1 0-1-1 0-1 0-2 1-2 2 0 5 0 8 1 2 0 5 0 8 0 5 0 9 0 13 0 4-1 7-1 11-1 0 0 0 1 0 2 0 1 0 1 0 1-5 0-9 1-11 2-2 1-2 3-1 7l30 62-6 10 22-61c2-7 2-12 0-15-3-3-7-5-15-5 0 0 0 0 0-1 0-1 0-2 0-2 4 0 7 0 10 1 4 0 8 0 13 0 3 0 6 0 8 0 2-1 5-1 8-1zm0 0"/></svg></h1>
-</header>
-<main>
-<ul>
-<li>
-<a class="icon" target="_blank" href="https://minv.tyranny.me" tabindex="-1" aria-hidden="true"><svg viewBox="0 0 512 512"><rect width="512" height="512" rx="120" fill="#0a0b0d"/><rect x="40" y="40" width="432" height="432" rx="100" fill="#eceef2"/><path d="M139 320V226a59 59 0 0 1 117 0v94m0-94a59 59 0 0 1 117 0v94" fill="none" stroke="#0a0b0d" stroke-width="40" stroke-linecap="round" stroke-linejoin="round"/><circle cx="139" cy="388" r="29" fill="#0a0b0d"/><circle cx="256" cy="388" r="29" fill="#0a0b0d"/><circle cx="373" cy="388" r="29" fill="#d2f74a" stroke="#0a0b0d" stroke-width="10"/></svg></a>
-<div>
-<h2>Minv</h2>
-<p>VS Code, minus everything you never open.</p>
-<p class="links"><a target="_blank" href="https://minv.tyranny.me">minv.tyranny.me</a><a target="_blank" href="https://github.com/tyrannyme/minv">Source</a></p>
+<div class="stage" id="top">
+  <div class="pool" aria-hidden="true">
+    <svg id="poolSvg" viewBox="0 0 1440 2500" preserveAspectRatio="xMidYMin slice">
+      <g id="poolFar">
+        <circle cx="1115" cy="186" r="860" fill="none" stroke="#13131a" stroke-width="1"/>
+        <circle cx="1115" cy="186" r="620" fill="none" stroke="#181822" stroke-width="1"/>
+        <circle cx="1115" cy="186" r="430" fill="none" stroke="#2c060c" stroke-width="1"/>
+        <circle cx="190" cy="960" r="640" fill="none" stroke="#121219" stroke-width="1"/>
+        <circle cx="190" cy="960" r="435" fill="none" stroke="#181821" stroke-width="1"/>
+        <circle cx="190" cy="960" r="265" fill="none" stroke="#2c060d" stroke-width="1"/>
+        <circle cx="190" cy="960" r="132" fill="none" stroke="#4c0913" stroke-width="1" stroke-dasharray="90 16 140 12"/>
+        <path d="M 105 860 A 132 132 0 0 1 275 860" fill="none" stroke="#8f0f20" stroke-width="1.2" opacity=".7"/>
+        <circle cx="190" cy="960" r="2.8" fill="#8f0f20"/>
+        <circle cx="1110" cy="2140" r="680" fill="none" stroke="#121219" stroke-width="1"/>
+        <circle cx="1110" cy="2140" r="460" fill="none" stroke="#191922" stroke-width="1"/>
+        <circle cx="1110" cy="2140" r="280" fill="none" stroke="#31070e" stroke-width="1"/>
+        <circle cx="1110" cy="2140" r="142" fill="none" stroke="#580a15" stroke-width="1"/>
+        <path d="M 1015 2035 A 142 142 0 0 1 1205 2035" fill="none" stroke="#be142a" stroke-width="1.2" opacity=".68"/>
+        <circle cx="1110" cy="2140" r="44" fill="none" stroke="#8f0f20" stroke-width="1"/>
+        <circle cx="1110" cy="2140" r="3" fill="#be142a"/>
+      </g>
+      <g id="dynRipples">
+        <circle class="dyn" cx="1115" cy="186" r="460" stroke="#e61c32" stroke-width="1.35"/>
+        <circle class="dyn" cx="1115" cy="186" r="620" stroke="#8f0f20" stroke-width="1"/>
+        <circle class="dyn" cx="720" cy="1200" r="360" stroke="#e61c32" stroke-width="1.25"/>
+        <circle class="dyn" cx="720" cy="1200" r="540" stroke="#8f0f20" stroke-width="1"/>
+        <circle class="dyn" cx="720" cy="1200" r="320" stroke="#be142a" stroke-width="1.15"/>
+        <circle class="dyn" cx="720" cy="1200" r="480" stroke="#750c1a" stroke-width="1"/>
+      </g>
+    </svg>
+  </div>
+
+  <div class="wake" id="wake" aria-hidden="true"></div>
+
+  <div class="wrap">
+    <header>
+      <div class="topbar">
+        <nav class="nav" aria-label="Primary">
+          <a href="#tools">Tools</a>
+          <a href="#smaller">Smaller</a>
+        </nav>
+        <div class="social">
+          <a href="https://github.com/tyrannyme" target="_blank" rel="me noopener">GitHub</a>
+          <a href="https://x.com/tyrannyme" target="_blank" rel="me noopener">X</a>
+        </div>
+      </div>
+
+      <div class="hero" id="hero">
+        <svg class="hero-ep" viewBox="0 0 520 520" aria-hidden="true">
+          <g opacity=".92">
+            <circle cx="290" cy="220" r="218" fill="none" stroke="#460913" stroke-width="1"/>
+            <path d="M 134 68 A 218 218 0 0 1 446 68" fill="none" stroke="#780d1d" stroke-width="1.25" stroke-linecap="round"/>
+          </g>
+          <g>
+            <circle cx="290" cy="220" r="144" fill="none" stroke="#700c1a" stroke-width="1.05" stroke-dasharray="165 16 74 12 220 14"/>
+            <path d="M 188 118 A 144 144 0 0 1 392 118" fill="none" stroke="#b51328" stroke-width="1.45" stroke-linecap="round"/>
+          </g>
+          <g>
+            <circle cx="290" cy="220" r="82" fill="none" stroke="#a81125" stroke-width="1.1"/>
+            <path d="M 232 162 A 82 82 0 0 1 348 162" fill="none" stroke="#e61c32" stroke-width="1.65" stroke-linecap="round"/>
+          </g>
+          <circle cx="290" cy="220" r="34" fill="none" stroke="#cc162e" stroke-width="1.2"/>
+          <path d="M 267 195 A 34 34 0 0 1 313 195" fill="none" stroke="#f0243a" stroke-width="1.9" stroke-linecap="round"/>
+          <circle cx="290" cy="220" r="11" fill="none" stroke="#e61c32" stroke-width="1.15" opacity=".9"/>
+          <circle cx="290" cy="220" r="3.5" fill="#e61c32"/>
+          <circle class="dyn" id="epWave1" cx="290" cy="220" r="248" stroke="#e61c32" stroke-width="1.4"/>
+          <circle class="dyn" id="epWave2" cx="290" cy="220" r="310" stroke="#8f0f20" stroke-width="1.05"/>
+        </svg>
+
+        <h1>
+          <span class="sr">Tyranny</span>
+          <svg class="wordmark" viewBox="0 0 746 114" aria-hidden="true">
+            <defs>
+              <g id="gY"><path fill="currentColor" d="M0 10h30v2.6c-6 0-9.2 1.2-9.2 3.8 0 1.4.8 3.2 2.2 5.6l22.8 38.6L68.4 22c1.4-2.4 2.1-4.2 2.1-5.6 0-2.6-3.2-3.8-9.2-3.8V10h24.5v2.6c-5.4.4-8.8 3-12.4 9.2L49.5 62v31.6c0 5.6 2.8 7.6 10.2 7.8v2.6H26.3v-2.6c7.4-.2 10.2-2.2 10.2-7.8V63.4L11.6 21.8C8 15.6 4.8 13 0 12.6Z"/></g>
+              <g id="gN"><path fill="currentColor" d="M0 10h21.5l55 72.5V20.4c0-5.6-2.8-7.6-10.2-7.8V10h25v2.6c-7.2.2-10 2.2-10 7.8v84.4h-3.6L16.5 24.4v69.2c0 5.6 2.8 7.6 10.2 7.8v2.6h-25v-2.6c7.2-.2 10-2.2 10-7.8V20.4c0-5.6-2.8-7.6-11.7-7.8Z"/></g>
+            </defs>
+            <path fill="currentColor" d="M2 10h80l1.6 20.5h-2.8C78.8 18 74 13.6 62 13.6H48.5v80c0 5.6 2.8 7.6 10.4 7.8v2.6H25.1v-2.6c7.6-.2 10.4-2.2 10.4-7.8v-80H22C10 13.6 5.2 18 3.2 30.5H.4Z"/>
+            <use href="#gY" x="92"/>
+            <path fill="currentColor" d="M196 10h43.5c21 0 33.8 9.2 33.8 24.2 0 12.2-8.4 21-22.2 23.6l25.8 36.2c3.8 5.2 6.8 7.2 12.1 7.4v2.6h-23.6L237.8 59.5h-17.3v34.1c0 5.6 2.8 7.6 10.2 7.8v2.6h-34.7v-2.6c7.4-.2 10.2-2.2 10.2-7.8V20.4c0-5.6-2.8-7.6-10.2-7.8Zm24.5 46h16.8c14.4 0 21.8-7.4 21.8-21.6 0-14-7.2-21-21.2-21h-17.4Z"/>
+            <path fill="currentColor" d="M342 8.4h3.8l40.4 85.4c2.8 5.8 5.6 7.4 10.8 7.6v2.6h-34v-2.6c6.6-.2 9.4-1.4 9.4-4 0-1.4-.6-3.2-1.8-5.8L362 73h-37.6l-8.4 18.6c-1.2 2.6-1.8 4.6-1.8 6 0 2.6 2.8 3.6 9.8 3.8v2.6h-26.2v-2.6c5.4-.4 8.2-2.2 11.4-9Zm-16 61h34.2L343 31.2Z"/>
+            <use href="#gN" x="414"/>
+            <use href="#gN" x="536"/>
+            <use href="#gY" x="658"/>
+          </svg>
+        </h1>
+
+        <div class="meniscus-wrap" id="meniscusWrap" aria-hidden="true">
+          <svg class="meniscus-svg" viewBox="0 0 1180 40" preserveAspectRatio="none">
+            <defs>
+              <linearGradient id="mGrad" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="1180" y2="0">
+                <stop offset="0%" stop-color="#e61c32"/>
+                <stop offset="22%" stop-color="#a31224"/>
+                <stop offset="72%" stop-color="#6e0c19"/>
+                <stop offset="86%" stop-color="#e61c32"/>
+                <stop offset="100%" stop-color="#38070f"/>
+              </linearGradient>
+            </defs>
+            <path id="meniscusEcho" d="M0 24 C 780 24 855 23.6 905 21.8 C 938 20.6 962 25.6 994 24.8 C 1030 24 1080 24 1180 24" fill="none" stroke="#5a0a16" stroke-width="1" vector-effect="non-scaling-stroke"/>
+            <path id="meniscusMain" d="M0 20 C 780 20 855 19.4 905 16.2 C 938 14.2 962 22.8 994 21.4 C 1030 20 1080 20 1180 20" fill="none" stroke="url(#mGrad)" stroke-width="1.5" vector-effect="non-scaling-stroke"/>
+          </svg>
+          <span class="meniscus-dot"></span>
+        </div>
+
+        <p class="tagline">Free, open source tools for people who work with AI agents, and a few for games.</p>
+      </div>
+    </header>
+
+    <main>
+      <section class="sec" id="tools" aria-labelledby="h-tools">
+        <div class="sec-head">
+          <span class="sec-dot" aria-hidden="true"></span>
+          <h2 id="h-tools">Tools</h2>
+          <span class="sec-rule" aria-hidden="true"></span>
+        </div>
+
+        <ol class="projects">
+          <li class="proj" data-station>
+            <div class="well">
+              <svg class="well-rings" viewBox="0 0 118 118" aria-hidden="true"><circle class="well-ring-out" cx="59" cy="59" r="54" fill="none" stroke-width="1" stroke-dasharray="104 14 78 10 120 14"/><circle class="well-ring-in" cx="59" cy="59" r="40" fill="none" stroke-width="1"/><path class="well-arc" d="M 32 30 A 40 40 0 0 1 86 30" fill="none" stroke-width="1.4" stroke-linecap="round"/><circle class="well-pulse" cx="59" cy="59" r="46" fill="none" stroke-width="1.25"/></svg>
+              <a class="icon" href="https://minv.tyranny.me" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><svg viewBox="0 0 512 512"><rect width="512" height="512" rx="120" fill="#0a0b0d"/><rect x="40" y="40" width="432" height="432" rx="100" fill="#eceef2"/><path d="M139 320V226a59 59 0 0 1 117 0v94m0-94a59 59 0 0 1 117 0v94" fill="none" stroke="#0a0b0d" stroke-width="40" stroke-linecap="round" stroke-linejoin="round"/><circle cx="139" cy="388" r="29" fill="#0a0b0d"/><circle cx="256" cy="388" r="29" fill="#0a0b0d"/><circle cx="373" cy="388" r="29" fill="#d2f74a" stroke="#0a0b0d" stroke-width="10"/></svg></a>
+            </div>
+            <div class="proj-body">
+              <div class="proj-meta"><span class="bridge" aria-hidden="true"></span><span class="proj-idx" aria-hidden="true">01</span><h3>Minv</h3></div>
+              <p>VS Code, minus everything you never open.</p>
+              <div class="proj-links"><a class="site" href="https://minv.tyranny.me" target="_blank" rel="noopener">minv.tyranny.me</a><a class="src" href="https://github.com/tyrannyme/minv" target="_blank" rel="noopener">Source</a></div>
+            </div>
+          </li>
+
+          <li class="proj" data-station>
+            <div class="well">
+              <svg class="well-rings" viewBox="0 0 118 118" aria-hidden="true"><circle class="well-ring-out" cx="59" cy="59" r="54" fill="none" stroke-width="1" stroke-dasharray="104 14 78 10 120 14"/><circle class="well-ring-in" cx="59" cy="59" r="40" fill="none" stroke-width="1"/><path class="well-arc" d="M 32 30 A 40 40 0 0 1 86 30" fill="none" stroke-width="1.4" stroke-linecap="round"/><circle class="well-pulse" cx="59" cy="59" r="46" fill="none" stroke-width="1.25"/></svg>
+              <a class="icon" href="https://automedia.tyranny.me" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><svg viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#0a0a0a"/><g transform="translate(13.5 13) scale(.0612)" fill="#f5f5f5"><path d="M0 0h604v470H502V108H162l73 85h-97L0 52z"/><path d="M0 175h101v359h340l-73-84h98l138 140v52H0z"/></g></svg></a>
+            </div>
+            <div class="proj-body">
+              <div class="proj-meta"><span class="bridge" aria-hidden="true"></span><span class="proj-idx" aria-hidden="true">02</span><h3>Automedia</h3></div>
+              <p>HTML in, video out.</p>
+              <div class="proj-links"><a class="site" href="https://automedia.tyranny.me" target="_blank" rel="noopener">automedia.tyranny.me</a><a class="src" href="https://github.com/tyrannyme/automedia" target="_blank" rel="noopener">Source</a></div>
+            </div>
+          </li>
+
+          <li class="proj" data-station>
+            <div class="well">
+              <svg class="well-rings" viewBox="0 0 118 118" aria-hidden="true"><circle class="well-ring-out" cx="59" cy="59" r="54" fill="none" stroke-width="1" stroke-dasharray="104 14 78 10 120 14"/><circle class="well-ring-in" cx="59" cy="59" r="40" fill="none" stroke-width="1"/><path class="well-arc" d="M 32 30 A 40 40 0 0 1 86 30" fill="none" stroke-width="1.4" stroke-linecap="round"/><circle class="well-pulse" cx="59" cy="59" r="46" fill="none" stroke-width="1.25"/></svg>
+              <a class="icon" href="https://blossom.tyranny.me" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="data:image/webp;base64,UklGRkAEAABXRUJQVlA4IDQEAABQFwCdASpwAHAAPqlOokumJCMhpVYLUMAVCWIAlQNWjMvwv7cpEM8P+c9R/iMdMjzIea16Od5p3kr/YsFub3Lm0sTQ6lB4akuHiH/ZN92oM98yjlofRT0xdyl4EvZZ4AkW/p1rM0GBuNX2+hQaJSEP+zKcul0fL7f3UCwpYhcMmU9dYnhNARhr01/toQ1PpLMhsv3tDgLjG+TWI9JBChcuceS7Cy95WX2GtrOk6m91DgJ7qvE20I5H8i+sj56gpvetgAAA/vu2gD8FJLThk0EX912mCy9MWjqDW/ecACpHWCGNrboeQI8Xz6db8iHA6EO3kVTxoVsGOPHhH+NtqIP6OvApFxIn61cIiwfDS6uVqvX7an2OP3ZGaFfokDl2V5KQBuCFHBzTSYcW6++4nef+hYNsj1Ohrh7gSxnNXLqHK5frrG8Zdt+psncIYB0VSdXDUkXwoj8bLrvw2rtGa/NarZJ6mepqIYoo6RttscXAngrzH+zXPYFDg+Rgm5AL0a5CFO3wgY8bNNN0ESs+GoL7IPRNo7OSrPU/B+57Ubpvg/NsDou5O/zp2mcDLgiPDXbkpY6w2qoWjpoT6qICDuTFGDTWovW6Seqktg2I8LhXj24kib7vvnS86h1yqkhzAMF5yHxJ2vIObjsLj9EkEoZn8yIY0YdT0/78RPjU3dLhjaUfnyoA1c6D9r4cXGj2QzDNlHRKHYTDliIadtUkQ/r686Rq6kmYGrBhf5r0xD0KGs8jQZW1Bgr/nqOcsmFcL6dcCjRBUvzT6KIAuy9KNdf3yLd/cnK91RgNzB0NMN9jR0bVTwjvtTzQK4kDLwi/QNuVgJd/elDma4MZ1ASWF4E5Twd2aXmDRxqRJl7qxRKXphIp3FrigoWI06utQcXD/LoZo5QYumgGsY/3Ci6L1iD49LFG/9SgfxmK09O7SFeNW6OAPcXiMXFDADMMFsdJjY9mgTVOCv3k8mGT5jncK6zgjitfRyg/HfdbJ7untU0YI1lwz2MideR13pzXlXUpRjcGcNPvuK13KOsxzpRk95vJ+9D64mLIcZ4wjEr2aSqBK7bgoIPprNkGbuwHKXk9wSVpVxczqK+k4M7Y9nSfGeTsDd2ppz/+eBIIRp0wxYUPE3VfLAAXpvZNmZgCTOrLdQ7Ml+2geLXs3fyVu30Fg/jQm48GuttklQmKvGSPU78sh4Wl9luaoRqIGJbRItBMpcc0tJeCaDUIHJbszrIy/vskpsWdN0G6kybWBVRZKyVu7pJrXHYMCySs6BbhPy8jyfEjr6R/hJxDTgrzbsWayxd7yzMGcjxcxPSPC23bwSdCpMOlSq5yMFoUcXkH3bkwj++3CFblDgPW9vKCnN8UYvvitk3qFq5/enf9RkR3bNSsHhXMG/7l8G9+c3N6HbCOfM/AHH2YQ/fiGp2hO62G7kAAAAAAAA==" width="48" height="48" alt=""></a>
+            </div>
+            <div class="proj-body">
+              <div class="proj-meta"><span class="bridge" aria-hidden="true"></span><span class="proj-idx" aria-hidden="true">03</span><h3>Blossom</h3></div>
+              <p>A drawing app for mouse, pen and touch.</p>
+              <div class="proj-links"><a class="site" href="https://blossom.tyranny.me" target="_blank" rel="noopener">blossom.tyranny.me</a><a class="src" href="https://github.com/tyrannyme/blossom" target="_blank" rel="noopener">Source</a></div>
+            </div>
+          </li>
+
+          <li class="proj" data-station>
+            <div class="well">
+              <svg class="well-rings" viewBox="0 0 118 118" aria-hidden="true"><circle class="well-ring-out" cx="59" cy="59" r="54" fill="none" stroke-width="1" stroke-dasharray="104 14 78 10 120 14"/><circle class="well-ring-in" cx="59" cy="59" r="40" fill="none" stroke-width="1"/><path class="well-arc" d="M 32 30 A 40 40 0 0 1 86 30" fill="none" stroke-width="1.4" stroke-linecap="round"/><circle class="well-pulse" cx="59" cy="59" r="46" fill="none" stroke-width="1.25"/></svg>
+              <a class="icon" href="https://showby.tyranny.me" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><svg viewBox="0 0 512 512"><rect width="512" height="512" fill="#181818"/><rect x="106" y="106" width="300" height="312" rx="52" fill="#a87a14"/><rect x="106" y="106" width="300" height="284" rx="52" fill="#f0b429"/><path d="M198 214 256 178V320M198 320H314" fill="none" stroke="#181818" stroke-width="40"/></svg></a>
+            </div>
+            <div class="proj-body">
+              <div class="proj-meta"><span class="bridge" aria-hidden="true"></span><span class="proj-idx" aria-hidden="true">04</span><h3>Showby</h3></div>
+              <p>One queue for questions from your AI agents.</p>
+              <div class="proj-links"><a class="site" href="https://showby.tyranny.me" target="_blank" rel="noopener">showby.tyranny.me</a><a class="src" href="https://github.com/tyrannyme/showby" target="_blank" rel="noopener">Source</a></div>
+            </div>
+          </li>
+
+          <li class="proj" data-station>
+            <div class="well">
+              <svg class="well-rings" viewBox="0 0 118 118" aria-hidden="true"><circle class="well-ring-out" cx="59" cy="59" r="54" fill="none" stroke-width="1" stroke-dasharray="104 14 78 10 120 14"/><circle class="well-ring-in" cx="59" cy="59" r="40" fill="none" stroke-width="1"/><path class="well-arc" d="M 32 30 A 40 40 0 0 1 86 30" fill="none" stroke-width="1.4" stroke-linecap="round"/><circle class="well-pulse" cx="59" cy="59" r="46" fill="none" stroke-width="1.25"/></svg>
+              <a class="icon free" href="https://catkit.tyranny.me" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><svg viewBox="0 0 128 128"><defs><linearGradient id="cb" x2=".15" y2="1"><stop stop-color="#9daaff"/><stop offset="1" stop-color="#7783ff"/></linearGradient><linearGradient id="cg" x2=".15" y2="1"><stop stop-color="#ffea80"/><stop offset="1" stop-color="#ffb52c"/></linearGradient></defs><g stroke="#191638" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round"><path fill="#5141c4" d="M5 74Q5 70 10 68L40 53L110 56L118 61Q122 64 122 70V95Q122 101 117 104L87 120Q83 122 76 122H17Q5 122 5 110Z"/><path fill="#a8bfff" d="M8 70L42 51L108 56L118 64L83 82Z"/><path stroke="#38309a" d="M98 79V89M108 74V84"/><path fill="url(#cb)" d="M5 110V61Q5 53 12 58L33 74H59L79 58Q86 53 86 61V110Q86 122 74 122H17Q5 122 5 110Z"/><path fill="none" stroke="#becdff" stroke-width="3" d="M10 82V64L31 79H60L81 64"/><path fill="none" stroke-width="6" d="M18 100Q24 89 30 100M61 100Q67 89 73 100"/><path fill="#191638" d="M39 101H52Q51 110 45.5 110T39 101Z"/><path fill="#f17c24" d="M21 22L46 9Q51 6 56 6H112Q122 6 122 16V44Q122 50 117 53L95 64Q93 65 83 65H69Z"/><path fill="#fff1a1" stroke="none" d="M24 23L48 10Q51 8.25 56 8.25H112Q117 8.25 119 12L90 30L45 32Z"/><path stroke="#cd4a1f" stroke-width="5" d="M104 23V34M113 18V29"/><path fill="url(#cg)" d="M17 53V12Q17 4 24 9L42 22H70L88 9Q95 4 95 12V53Q95 65 83 65H29Q17 65 17 53Z"/><path stroke="#fff9bc" stroke-width="3" fill="none" d="M22 27V15L40 27H72L90 15"/><path stroke-width="9" d="M35 41V47M77 41V47"/><path fill="none" d="M46 47Q50 54 56 47Q62 54 66 47"/></g></svg></a>
+            </div>
+            <div class="proj-body">
+              <div class="proj-meta"><span class="bridge" aria-hidden="true"></span><span class="proj-idx" aria-hidden="true">05</span><h3>CatKit</h3></div>
+              <p>A 3D studio you share with your agent.</p>
+              <div class="proj-links"><a class="site" href="https://catkit.tyranny.me" target="_blank" rel="noopener">catkit.tyranny.me</a><a class="src" href="https://github.com/tyrannyme/catkit" target="_blank" rel="noopener">Source</a></div>
+            </div>
+          </li>
+
+          <li class="proj" data-station>
+            <div class="well">
+              <svg class="well-rings" viewBox="0 0 118 118" aria-hidden="true"><circle class="well-ring-out" cx="59" cy="59" r="54" fill="none" stroke-width="1" stroke-dasharray="104 14 78 10 120 14"/><circle class="well-ring-in" cx="59" cy="59" r="40" fill="none" stroke-width="1"/><path class="well-arc" d="M 32 30 A 40 40 0 0 1 86 30" fill="none" stroke-width="1.4" stroke-linecap="round"/><circle class="well-pulse" cx="59" cy="59" r="46" fill="none" stroke-width="1.25"/></svg>
+              <a class="icon free" href="https://autoasset.tyranny.me" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><svg viewBox="0 0 100 100" stroke-linejoin="round"><polygon points="50,6 92,27 50,48 8,27" fill="#d39c58"/><polygon points="8,27 50,48 50,95 8,74" fill="#94652f"/><polygon points="50,48 92,27 92,74 50,95" fill="#b27b3d"/><g fill="none" stroke="#5e3d1b" stroke-width="5"><polygon points="13,34 45,50 45,85 13,69"/><polygon points="55,50 87,34 87,69 55,85"/><line x1="13" y1="34" x2="45" y2="85"/><line x1="87" y1="34" x2="55" y2="85"/></g><g fill="none" stroke="#2a1b0c" stroke-width="3"><polygon points="50,6 92,27 92,74 50,95 8,74 8,27"/><polyline points="8,27 50,48 92,27"/><line x1="50" y1="48" x2="50" y2="95"/></g></svg></a>
+            </div>
+            <div class="proj-body">
+              <div class="proj-meta"><span class="bridge" aria-hidden="true"></span><span class="proj-idx" aria-hidden="true">06</span><h3>Autoasset</h3></div>
+              <p>Every game asset you own, in one catalog.</p>
+              <div class="proj-links"><a class="site" href="https://autoasset.tyranny.me" target="_blank" rel="noopener">autoasset.tyranny.me</a><a class="src" href="https://github.com/tyrannyme/autoasset" target="_blank" rel="noopener">Source</a></div>
+            </div>
+          </li>
+        </ol>
+      </section>
+
+      <section class="sec" id="smaller" aria-labelledby="h-smaller">
+        <div class="sec-head">
+          <span class="sec-dot" aria-hidden="true"></span>
+          <h2 id="h-smaller">Smaller</h2>
+          <span class="sec-rule" aria-hidden="true"></span>
+        </div>
+
+        <ul class="smaller">
+          <li><span class="pt" aria-hidden="true"></span><div><a href="https://github.com/tyrannyme/yapper" target="_blank" rel="noopener">Yapper</a><p>Voices for games, from 9 KB.</p></div></li>
+          <li><span class="pt" aria-hidden="true"></span><div><a href="https://github.com/tyrannyme/loreproof" target="_blank" rel="noopener">Loreproof</a><p>Keeps a shared story consistent across many agents.</p></div></li>
+          <li><span class="pt" aria-hidden="true"></span><div><a href="https://github.com/tyrannyme/ntfy-orange" target="_blank" rel="noopener">ntfy-orange</a><p>Push notifications from your own Cloudflare account.</p></div></li>
+          <li><span class="pt" aria-hidden="true"></span><div><a href="https://github.com/tyrannyme/ffxiv" target="_blank" rel="noopener">Final Fantasy XIV mods</a><p>Your phone tells you when the duty pops.</p></div></li>
+          <li><span class="pt" aria-hidden="true"></span><div><a href="https://github.com/tyrannyme/wow" target="_blank" rel="noopener">WoW: Forever addons</a><p>Fish with one key.</p></div></li>
+          <li><span class="pt" aria-hidden="true"></span><div><a href="https://github.com/tyrannyme/said" target="_blank" rel="noopener">said</a><p>Search what you told your agents.</p></div></li>
+          <li><span class="pt" aria-hidden="true"></span><div><a href="https://github.com/tyrannyme/clot" target="_blank" rel="noopener">clot</a><p>A map of what fills your disk.</p></div></li>
+        </ul>
+      </section>
+
+    </main>
+
+    <footer>
+      <div class="foot-rule" aria-hidden="true"></div>
+      <div class="foot-row">
+        <span class="foot-brand"><i></i>Tyranny</span>
+        <div class="foot-links">
+          <a href="https://github.com/tyrannyme" target="_blank" rel="me noopener">GitHub</a>
+          <a href="https://x.com/tyrannyme" target="_blank" rel="me noopener">X</a>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <aside class="plumb" aria-label="Section navigation">
+    <span class="plumb-line" aria-hidden="true"></span>
+    <span class="plumb-bead" id="plumbBead" aria-hidden="true"></span>
+    <a href="#top" aria-label="Top"></a>
+    <a href="#tools" aria-label="Tools"></a>
+    <a href="#smaller" aria-label="Smaller projects"></a>
+  </aside>
 </div>
-</li>
-<li>
-<a class="icon" target="_blank" href="https://automedia.tyranny.me" tabindex="-1" aria-hidden="true"><svg viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#0a0a0a"/><g transform="translate(13.5 13) scale(.0612)" fill="#f5f5f5"><path d="M0 0h604v470H502V108H162l73 85h-97L0 52z"/><path d="M0 175h101v359h340l-73-84h98l138 140v52H0z"/></g></svg></a>
-<div>
-<h2>Automedia</h2>
-<p>HTML in, video out.</p>
-<p class="links"><a target="_blank" href="https://automedia.tyranny.me">automedia.tyranny.me</a><a target="_blank" href="https://github.com/tyrannyme/automedia">Source</a></p>
-</div>
-</li>
-<li>
-<a class="icon" target="_blank" href="https://blossom.tyranny.me" tabindex="-1" aria-hidden="true"><img src="data:image/webp;base64,UklGRkAEAABXRUJQVlA4IDQEAABQFwCdASpwAHAAPqlOokumJCMhpVYLUMAVCWIAlQNWjMvwv7cpEM8P+c9R/iMdMjzIea16Od5p3kr/YsFub3Lm0sTQ6lB4akuHiH/ZN92oM98yjlofRT0xdyl4EvZZ4AkW/p1rM0GBuNX2+hQaJSEP+zKcul0fL7f3UCwpYhcMmU9dYnhNARhr01/toQ1PpLMhsv3tDgLjG+TWI9JBChcuceS7Cy95WX2GtrOk6m91DgJ7qvE20I5H8i+sj56gpvetgAAA/vu2gD8FJLThk0EX912mCy9MWjqDW/ecACpHWCGNrboeQI8Xz6db8iHA6EO3kVTxoVsGOPHhH+NtqIP6OvApFxIn61cIiwfDS6uVqvX7an2OP3ZGaFfokDl2V5KQBuCFHBzTSYcW6++4nef+hYNsj1Ohrh7gSxnNXLqHK5frrG8Zdt+psncIYB0VSdXDUkXwoj8bLrvw2rtGa/NarZJ6mepqIYoo6RttscXAngrzH+zXPYFDg+Rgm5AL0a5CFO3wgY8bNNN0ESs+GoL7IPRNo7OSrPU/B+57Ubpvg/NsDou5O/zp2mcDLgiPDXbkpY6w2qoWjpoT6qICDuTFGDTWovW6Seqktg2I8LhXj24kib7vvnS86h1yqkhzAMF5yHxJ2vIObjsLj9EkEoZn8yIY0YdT0/78RPjU3dLhjaUfnyoA1c6D9r4cXGj2QzDNlHRKHYTDliIadtUkQ/r686Rq6kmYGrBhf5r0xD0KGs8jQZW1Bgr/nqOcsmFcL6dcCjRBUvzT6KIAuy9KNdf3yLd/cnK91RgNzB0NMN9jR0bVTwjvtTzQK4kDLwi/QNuVgJd/elDma4MZ1ASWF4E5Twd2aXmDRxqRJl7qxRKXphIp3FrigoWI06utQcXD/LoZo5QYumgGsY/3Ci6L1iD49LFG/9SgfxmK09O7SFeNW6OAPcXiMXFDADMMFsdJjY9mgTVOCv3k8mGT5jncK6zgjitfRyg/HfdbJ7untU0YI1lwz2MideR13pzXlXUpRjcGcNPvuK13KOsxzpRk95vJ+9D64mLIcZ4wjEr2aSqBK7bgoIPprNkGbuwHKXk9wSVpVxczqK+k4M7Y9nSfGeTsDd2ppz/+eBIIRp0wxYUPE3VfLAAXpvZNmZgCTOrLdQ7Ml+2geLXs3fyVu30Fg/jQm48GuttklQmKvGSPU78sh4Wl9luaoRqIGJbRItBMpcc0tJeCaDUIHJbszrIy/vskpsWdN0G6kybWBVRZKyVu7pJrXHYMCySs6BbhPy8jyfEjr6R/hJxDTgrzbsWayxd7yzMGcjxcxPSPC23bwSdCpMOlSq5yMFoUcXkH3bkwj++3CFblDgPW9vKCnN8UYvvitk3qFq5/enf9RkR3bNSsHhXMG/7l8G9+c3N6HbCOfM/AHH2YQ/fiGp2hO62G7kAAAAAAAA==" width="56" height="56" alt=""></a>
-<div>
-<h2>Blossom</h2>
-<p>A drawing app for mouse, pen and touch.</p>
-<p class="links"><a target="_blank" href="https://blossom.tyranny.me">blossom.tyranny.me</a><a target="_blank" href="https://github.com/tyrannyme/blossom">Source</a></p>
-</div>
-</li>
-<li>
-<a class="icon" target="_blank" href="https://showby.tyranny.me" tabindex="-1" aria-hidden="true"><svg viewBox="0 0 512 512"><rect width="512" height="512" fill="#181818"/><rect x="106" y="106" width="300" height="312" rx="52" fill="#a87a14"/><rect x="106" y="106" width="300" height="284" rx="52" fill="#f0b429"/><path d="M198 214 256 178V320M198 320H314" fill="none" stroke="#181818" stroke-width="40"/></svg></a>
-<div>
-<h2>Showby</h2>
-<p>One queue for questions from your AI agents.</p>
-<p class="links"><a target="_blank" href="https://showby.tyranny.me">showby.tyranny.me</a><a target="_blank" href="https://github.com/tyrannyme/showby">Source</a></p>
-</div>
-</li>
-<li>
-<a class="icon free" target="_blank" href="https://catkit.tyranny.me" tabindex="-1" aria-hidden="true"><svg viewBox="0 0 128 128"><defs><linearGradient id="blue" x2="0.15" y2="1"><stop stop-color="#9daaff"/><stop offset="1" stop-color="#7783ff"/></linearGradient><linearGradient id="gold" x2="0.15" y2="1"><stop stop-color="#ffea80"/><stop offset="1" stop-color="#ffb52c"/></linearGradient></defs><g stroke="#191638" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round"><path fill="#5141c4" d="M5 74Q5 70 10 68L40 53L110 56L118 61Q122 64 122 70V95Q122 101 117 104L87 120Q83 122 76 122H17Q5 122 5 110Z"/><path fill="#a8bfff" d="M8 70L42 51L108 56L118 64L83 82Z"/><path stroke="#38309a" d="M98 79V89M108 74V84"/><path fill="url(#blue)" d="M5 110V61Q5 53 12 58L33 74H59L79 58Q86 53 86 61V110Q86 122 74 122H17Q5 122 5 110Z"/><path fill="none" stroke="#becdff" stroke-width="3" d="M10 82V64L31 79H60L81 64"/><path fill="none" stroke-width="6" d="M18 100Q24 89 30 100M61 100Q67 89 73 100"/><path fill="#191638" d="M39 101H52Q51 110 45.5 110T39 101Z"/><path fill="#f17c24" d="M21 22L46 9Q51 6 56 6H112Q122 6 122 16V44Q122 50 117 53L95 64Q93 65 83 65H69Z"/><path fill="#fff1a1" stroke="none" d="M24 23L48 10Q51 8.25 56 8.25H112Q117 8.25 119 12L90 30L45 32Z"/><path stroke="#cd4a1f" stroke-width="5" d="M104 23V34M113 18V29"/><path fill="url(#gold)" d="M17 53V12Q17 4 24 9L42 22H70L88 9Q95 4 95 12V53Q95 65 83 65H29Q17 65 17 53Z"/><path stroke="#fff9bc" stroke-width="3" fill="none" d="M22 27V15L40 27H72L90 15"/><path stroke-width="9" d="M35 41V47M77 41V47"/><path fill="none" d="M46 47Q50 54 56 47Q62 54 66 47"/></g></svg></a>
-<div>
-<h2>CatKit</h2>
-<p>A 3D studio you share with your agent.</p>
-<p class="links"><a target="_blank" href="https://catkit.tyranny.me">catkit.tyranny.me</a><a target="_blank" href="https://github.com/tyrannyme/catkit">Source</a></p>
-</div>
-</li>
-<li>
-<a class="icon free" target="_blank" href="https://autoasset.tyranny.me" tabindex="-1" aria-hidden="true"><svg viewBox="0 0 100 100" stroke-linejoin="round"><polygon points="50,6 92,27 50,48 8,27" fill="#d39c58"/><polygon points="8,27 50,48 50,95 8,74" fill="#94652f"/><polygon points="50,48 92,27 92,74 50,95" fill="#b27b3d"/><g fill="none" stroke="#5e3d1b" stroke-width="5"><polygon points="13,34 45,50 45,85 13,69"/><polygon points="55,50 87,34 87,69 55,85"/><line x1="13" y1="34" x2="45" y2="85"/><line x1="87" y1="34" x2="55" y2="85"/></g><g fill="none" stroke="#2a1b0c" stroke-width="3"><polygon points="50,6 92,27 92,74 50,95 8,74 8,27"/><polyline points="8,27 50,48 92,27"/><line x1="50" y1="48" x2="50" y2="95"/></g></svg></a>
-<div>
-<h2>Autoasset</h2>
-<p>Every game asset you own, in one catalog.</p>
-<p class="links"><a target="_blank" href="https://autoasset.tyranny.me">autoasset.tyranny.me</a><a target="_blank" href="https://github.com/tyrannyme/autoasset">Source</a></p>
-</div>
-</li>
-</ul>
-<ul class="small">
-<li><a target="_blank" href="https://github.com/tyrannyme/yapper">Yapper</a><p>Voices for games, from 9 KB.</p></li>
-<li><a target="_blank" href="https://github.com/tyrannyme/loreproof">Loreproof</a><p>Keeps a shared story consistent across many agents.</p></li>
-<li><a target="_blank" href="https://github.com/tyrannyme/ntfy-orange">ntfy-orange</a><p>Push notifications from your own Cloudflare account.</p></li>
-<li><a target="_blank" href="https://github.com/tyrannyme/ffxiv">Final Fantasy XIV mods</a><p>Your phone tells you when the duty pops.</p></li>
-<li><a target="_blank" href="https://github.com/tyrannyme/wow">WoW: Forever addons</a><p>Fish with one key.</p></li>
-<li><a target="_blank" href="https://github.com/tyrannyme/said">said</a><p>Search what you told your agents.</p></li>
-<li><a target="_blank" href="https://github.com/tyrannyme/clot">clot</a><p>A map of what fills your disk.</p></li>
-</ul>
-</main>
-<footer>
-<p class="social"><a target="_blank" href="https://github.com/tyrannyme" rel="me" aria-label="GitHub"><svg viewBox="0 0 24 24" width="20" height="20"><path fill="currentColor" d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.1-1.46-1.1-1.46-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.9 1.52 2.34 1.08 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.64 0 0 .84-.27 2.75 1.02a9.56 9.56 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.37.2 2.39.1 2.64.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/></svg></a><a target="_blank" href="https://x.com/tyrannyme" rel="me" aria-label="X"><svg viewBox="0 0 24 24" width="17" height="17"><path fill="currentColor" d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/></svg></a></p>
-</footer>
+
+<script>
+(()=>{
+document.documentElement.classList.add('js');
+const R=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $=id=>document.getElementById(id);
+const pSvg=$('poolSvg'),pFar=$('poolFar'),bead=$('plumbBead'),wake=$('wake'),live=$('copyLive');
+const ep1=$('epWave1'),ep2=$('epWave2'),mWrap=$('meniscusWrap'),mMain=$('meniscusMain'),mEcho=$('meniscusEcho');
+const rings=[...document.querySelectorAll('#dynRipples .dyn')];
+let ri=0,arrTm=0;
+
+function firePool(dx,dy,rad,dur){
+  if(R||document.hidden||!pSvg||!rings.length)return;
+  const r=pSvg.getBoundingClientRect(),vb=pSvg.viewBox.baseVal;
+  if(!r.width||!r.height)return;
+  const el=rings[ri++%rings.length];
+  const cx=((dx-r.left-scrollX)*(vb.width/r.width)).toFixed(1);
+  const cy=((dy-r.top-scrollY)*(vb.height/r.height)).toFixed(1);
+  el.setAttribute('cx',cx);
+  el.setAttribute('cy',cy);
+  el.setAttribute('r',rad);
+  el.style.transformOrigin=cx+'px '+cy+'px';
+  el.style.setProperty('--d',dur+'s');
+  el.classList.remove('go');void el.offsetWidth;el.classList.add('go');
+}
+function trig(el,dur){
+  if(R||document.hidden||!el)return;
+  el.style.setProperty('--d',dur+'s');
+  el.classList.remove('go');void el.offsetWidth;el.classList.add('go');
+}
+
+const N=36,Y=new Float32Array(N),V=new Float32Array(N),B=new Float32Array(N);
+for(let i=1;i<N-1;i++){const u=i/(N-1)-.795;B[i]=5.2*Math.sin(u*34)*Math.exp(-u*u*360);}
+let wOn=0,lastMt=0;
+function drawM(){
+  const dx=1180/(N-1);
+  let d1='M0 20',d2='M0 24';
+  for(let i=1;i<N;i++){
+    const x0=(i-1)*dx,x1=i*dx,xm=(x0+x1)/2,a0=B[i-1]+Y[i-1],a1=B[i]+Y[i],y0=20+a0,y1=20+a1,e0=24+a0*.55,e1=24+a1*.55;
+    d1+=` Q${x0.toFixed(1)} ${y0.toFixed(2)} ${xm.toFixed(1)} ${((y0+y1)/2).toFixed(2)}`;
+    d2+=` Q${x0.toFixed(1)} ${e0.toFixed(2)} ${xm.toFixed(1)} ${((e0+e1)/2).toFixed(2)}`;
+  }
+  mMain.setAttribute('d',d1+' L1180 20');
+  mEcho.setAttribute('d',d2+' L1180 24');
+}
+function imp(p,a){
+  if(R||document.hidden)return;
+  const i=Math.max(1,Math.min(N-2,Math.round(p*(N-1))));
+  V[i]+=a;if(i>1)V[i-1]+=a*.5;if(i<N-2)V[i+1]+=a*.5;
+  wOn=1;lastMt=0;kick();
+}
+function stepM(now){
+  if(!wOn||!mMain||!mEcho)return false;
+  const steps=lastMt?Math.min(4,Math.max(1,Math.round((now-lastMt)/16.67))):1;
+  lastMt=now;
+  let e=0;
+  for(let s=0;s<steps;s++){
+    e=0;
+    for(let i=1;i<N-1;i++)V[i]=(V[i]+.24*(Y[i-1]+Y[i+1]-2*Y[i])-.024*Y[i])*.93;
+    for(let i=1;i<N-1;i++){Y[i]+=V[i];e+=Math.abs(Y[i])+Math.abs(V[i]);}
+  }
+  if(e<.14){Y.fill(0);V.fill(0);wOn=0;lastMt=0;drawM();return false;}
+  drawM();
+  return true;
+}
+
+if(!R&&!document.hidden){
+  requestAnimationFrame(()=>{
+    if(document.hidden)return;
+    trig(ep1,2.4);imp(.78,-5.8);
+    arrTm=setTimeout(()=>{arrTm=0;if(!document.hidden){trig(ep2,3.1);imp(.78,-2.8);}},440);
+  });
+}
+
+if(!R&&mWrap&&$('hero')){
+  let lm=0;
+  $('hero').addEventListener('pointermove',e=>{
+    const now=performance.now();if(now-lm<55)return;
+    const r=mWrap.getBoundingClientRect();
+    if(Math.abs(e.clientY-(r.top+r.height/2))<72){
+      lm=now;
+      imp((e.clientX-r.left)/r.width,(e.movementY>=0?1:-1)*Math.min(3.6,Math.max(1.2,Math.abs(e.movementY)*.22)));
+    }
+  },{passive:true});
+}
+
+document.querySelectorAll('[data-station]').forEach(el=>{
+  el.addEventListener('pointerenter',()=>{
+    const w=el.querySelector('.well').getBoundingClientRect();
+    firePool(w.left+w.width/2+scrollX,w.top+w.height/2+scrollY,290,2.1);
+  });
+});
+
+if(!R&&'IntersectionObserver'in window){
+  const io=new IntersectionObserver(es=>{
+    es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('ripple');io.unobserve(e.target);}});
+  },{threshold:.35});
+  document.querySelectorAll('[data-station]').forEach(el=>io.observe(el));
+}
+
+async function copyText(t){
+  try{if(navigator.clipboard&&navigator.clipboard.writeText){await navigator.clipboard.writeText(t);return true;}}catch(_){}
+  try{
+    const a=document.createElement('textarea');
+    a.value=t;a.setAttribute('readonly','');
+    a.style.cssText='position:fixed;top:0;left:0;opacity:0;pointer-events:none';
+    document.body.appendChild(a);a.select();a.setSelectionRange(0,t.length);
+    const ok=document.execCommand('copy');a.remove();
+    if(ok)return true;
+  }catch(_){}
+  return false;
+}
+
+function selectPhrase(el){
+  try{
+    const r=document.createRange(),s=getSelection();
+    r.selectNodeContents(el);s.removeAllRanges();s.addRange(r);
+  }catch(_){}
+}
+
+document.querySelectorAll('.spell').forEach(b=>{
+  let tm=0;
+  b.setAttribute('role','button');
+  b.tabIndex=0;
+  const act=b.querySelector('.spell-act');
+  const nm=b.querySelector('.spell-name');
+  async function activate(){
+    const t=b.dataset.spell;
+    const ok=await copyText(t);
+    clearTimeout(tm);
+    b.classList.remove('copied','blocked');
+    if(ok){
+      const w=b.querySelector('.spell-well').getBoundingClientRect();
+      if(!R){
+        b.querySelectorAll('.spell-wave').forEach(n=>{n.classList.remove('go');void n.offsetWidth;n.classList.add('go');});
+        const cx=w.left+w.width/2+scrollX,cy=w.top+w.height/2+scrollY;
+        firePool(cx,cy,360,1.9);firePool(cx,cy,540,2.7);
+      }
+      b.classList.add('copied');
+      if(act)act.textContent='Copied';
+      if(live)live.textContent='Copied: '+t;
+      tm=setTimeout(()=>{b.classList.remove('copied');if(act)act.textContent='Copy';},1800);
+    }else{
+      b.classList.add('blocked');
+      if(nm)selectPhrase(nm);
+      if(act)act.textContent='Copy blocked';
+      if(live)live.textContent='Clipboard blocked. Phrase selected to copy: '+t;
+      tm=setTimeout(()=>{b.classList.remove('blocked');if(act)act.textContent='Copy';},2800);
+    }
+  }
+  b.addEventListener('click',activate);
+  b.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();activate();}});
+});
+
+let raf=0,run=0,cy=scrollY,ty=scrollY,maxS=1,lsr=0,px=-100,py=-100,wx=-100,wy=-100,wk=0;
+function syncMax(){maxS=Math.max(1,document.documentElement.scrollHeight-innerHeight);}
+function kick(){if(R||document.hidden||run)return;run=1;raf=requestAnimationFrame(tick);}
+function setPos(y){
+  const p=Math.max(0,Math.min(1,y/maxS));
+  if(bead)bead.style.transform=`translate3d(0,${(p*196).toFixed(2)}px,0)`;
+  if(pFar&&!R)pFar.style.transform=`translate3d(0,${(p*-36).toFixed(2)}px,0)`;
+}
+function tick(now){
+  run=0;if(document.hidden)return;
+  let more=stepM(now);
+  const dy=ty-cy;
+  if(Math.abs(dy)>.15){cy+=dy*.14;setPos(cy);more=1;}
+  else if(cy!==ty){cy=ty;setPos(cy);}
+  if(wk&&wake){
+    const dx=px-wx,dwy=py-wy;
+    if(Math.abs(dx)>.2||Math.abs(dwy)>.2){wx+=dx*.16;wy+=dwy*.16;more=1;}else{wx=px;wy=py;}
+    wake.style.transform=`translate3d(${wx.toFixed(1)}px,${wy.toFixed(1)}px,0)`;
+  }
+  if(more)kick();
+}
+addEventListener('scroll',()=>{
+  const prev=ty;ty=scrollY;
+  if(R){setPos(ty);return;}
+  const now=performance.now();
+  if(ty<360&&now-lsr>320&&Math.abs(ty-prev)>8){lsr=now;imp(.25+Math.random()*.55,ty>prev?2.1:-2.1);}
+  kick();
+},{passive:true});
+addEventListener('resize',()=>{syncMax();ty=scrollY;if(R){cy=ty;setPos(ty);}else{setPos(cy);kick();}},{passive:true});
+if(!R&&matchMedia('(pointer:fine)').matches){
+  addEventListener('pointermove',e=>{px=e.clientX;py=e.clientY;if(!wk){wx=px;wy=py;wk=1;if(wake)wake.classList.add('on');}kick();},{passive:true});
+  addEventListener('pointerleave',()=>{wk=0;if(wake)wake.classList.remove('on');});
+}
+document.addEventListener('visibilitychange',()=>{
+  const p=document.hidden;
+  document.querySelectorAll('.dyn,.well-pulse,.spell-wave').forEach(el=>{el.style.animationPlayState=p?'paused':'running';});
+  if(p){
+    if(raf){cancelAnimationFrame(raf);raf=0;run=0;}
+    if(arrTm){clearTimeout(arrTm);arrTm=0;}
+    lastMt=0;
+  }else if(!R&&(wOn||Math.abs(scrollY-cy)>.15)){
+    ty=scrollY;kick();
+  }
+});
+syncMax();setPos(scrollY);
+})();
+</script>
 </body>
 </html>
