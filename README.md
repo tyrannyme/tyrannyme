@@ -30,3 +30,4 @@ Tyranny makes free tools, mostly for people who work with AI agents. They run on
 - **[Final Fantasy XIV mods](https://github.com/tyrannyme/ffxiv)**: Your phone tells you when the duty pops, and an AI companion that knows your game.
 - **[WoW: Forever addons](https://github.com/tyrannyme/wow)**: Fish with one key, sell your greys and repair by opening a vendor, and play bingo.
 - **[said](https://github.com/tyrannyme/said)**: Search the messages you typed to your agents in T3 Code. For Linux.
+- **[clot](https://github.com/tyrannyme/clot)**: A map of what fills your disk. For Linux.
