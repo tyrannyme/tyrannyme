@@ -1,0 +1,530 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Spells · Tyranny</title>
+<meta name="description" content="14 short prompt phrases tested across 460 runs on Claude Opus 5.6 and GPT-6.1 Sol: what worked, what didn't, and the side effects.">
+<link rel="canonical" href="https://tyranny.me/spells">
+<link rel="icon" href="/favicon.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#070709">
+<meta name="color-scheme" content="dark">
+<meta property="og:title" content="Spells · Tyranny">
+<meta property="og:description" content="14 short prompt phrases tested across 460 runs on Claude Opus 5.6 and GPT-6.1 Sol: what worked, what didn't, and the side effects.">
+<meta property="og:image" content="https://tyranny.me/og-spells.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@tyrannyme">
+<style>
+:root{color-scheme:dark;--bg:#070709;--surf:#0d0d12;--ink:#f2f2f5;--soft:#d4d4de;--muted:#b4b4c0;--dim:#9696a4;--hair:#1c1c25;--hair-hi:#2f2f3d;--b1:#5c0915;--b2:#8f0f20;--b3:#be142a;--bhi:#e61c32;--btxt:#f55868;--ease:cubic-bezier(.22,1,.36,1)}
+*{box-sizing:border-box}
+html{background:var(--bg);color:var(--ink);scroll-behavior:smooth;color-scheme:dark;overflow-x:clip}
+body{margin:0;min-height:100vh;background:var(--bg);color:var(--ink);font:400 16px/1.55 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased;-webkit-text-size-adjust:100%;text-size-adjust:100%;overflow-x:clip}
+a{color:inherit;text-decoration:none;-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+svg{display:block}
+:focus-visible{outline:2px solid var(--btxt);outline-offset:3px;border-radius:3px}
+.sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+
+.wrap{width:min(1120px,100% - 64px);margin:0 auto;position:relative;isolation:isolate}
+
+.topbar{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:4px 16px;padding:12px 0 0;font-size:12.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--dim)}
+.nav,.social{display:flex;align-items:center;gap:22px;flex-wrap:wrap}
+.topbar a{position:relative;display:inline-flex;align-items:center;gap:8px;min-height:44px;transition:color .22s var(--ease)}
+.topbar a::after{content:"";position:absolute;left:0;right:0;bottom:10px;height:1px;background:var(--bhi);transform:scaleX(0);transform-origin:left;transition:transform .3s var(--ease)}
+.topbar a:hover,.topbar a:focus-visible{color:var(--ink)}
+.topbar a:hover::after,.topbar a:focus-visible::after{transform:scaleX(1)}
+.back{color:var(--soft);font-weight:600;letter-spacing:.16em}
+.back-dot{width:5px;height:5px;border-radius:50%;background:var(--bhi);flex:none}
+
+.hero{position:relative;padding:clamp(26px,4.8vh,54px) 0 clamp(20px,3vh,34px)}
+.hero-ep{position:absolute;top:-22px;right:-24px;width:min(340px,38vw);aspect-ratio:1;pointer-events:none;z-index:-1}
+h1{margin:0;line-height:0;position:relative;z-index:1}
+.wordmark{width:min(440px,100%);height:auto;color:var(--ink)}
+.meniscus-wrap{position:relative;margin:12px 0 14px;height:30px}
+.meniscus-svg{width:100%;height:30px;overflow:visible}
+.meniscus-dot{position:absolute;left:0;top:50%;width:6px;height:6px;margin-top:-3px;border-radius:50%;background:var(--bhi);pointer-events:none}
+.lead{margin:0;max-width:62ch;font-size:clamp(16px,1.45vw,18.5px);line-height:1.52;color:var(--soft)}
+.lead+.lead{margin-top:7px;color:var(--muted);font-size:clamp(15px,1.3vw,16.5px)}
+
+.sec{padding:clamp(24px,4vh,44px) 0}
+.sec-head{display:flex;align-items:center;gap:14px;margin-bottom:20px}
+.sec-dot{width:6px;height:6px;border-radius:50%;background:var(--bhi);flex:none;position:relative}
+.sec-dot::after{content:"";position:absolute;inset:-4px;border-radius:50%;border:1px solid var(--b1)}
+.sec-head h2{margin:0;font-size:12px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--muted)}
+.sec-rule{flex:1;height:1px;background:linear-gradient(90deg,var(--b1),var(--hair-hi) 28%,var(--hair) 70%,transparent)}
+
+/* Legend */
+.legend{display:flex;flex-wrap:wrap;gap:8px 20px;margin:0 0 16px;font-size:13px;color:var(--muted);align-items:center}
+.leg{display:inline-flex;align-items:center;gap:7px}
+.leg-sep{width:1px;height:14px;background:var(--hair-hi)}
+.sh{display:inline-block;width:9px;height:9px;flex:none;border-radius:50%;background:var(--soft)}
+.sh.sol{width:8px;height:8px;border-radius:1px;transform:rotate(45deg)}
+.sh.hollow{background:var(--bg);border:1.6px solid var(--muted)}
+.sh.tick{width:2px;height:13px;border-radius:1px;background:var(--ink)}
+.sw{position:relative;display:inline-block;width:22px;height:10px;flex:none}
+.sw::before{content:"";position:absolute;left:0;right:4px;top:50%;height:2.5px;transform:translateY(-50%);border-radius:2px;background:var(--dim)}
+.sw::after{content:"";position:absolute;right:1px;top:50%;width:7px;height:7px;border-radius:50%;transform:translateY(-50%);background:var(--muted)}
+.sw.red::before{background:var(--bhi)}
+.sw.red::after{background:var(--bhi);box-shadow:0 0 0 2px rgba(230,28,50,.3)}
+
+/* Overview Chart */
+.chart{border-top:1px solid var(--hair);border-bottom:1px solid var(--hair)}
+.c-head,.row{display:grid;grid-template-columns:minmax(220px,1.15fr) 1fr 1fr;gap:0 28px;align-items:center}
+.c-head{padding:11px 0 9px;border-bottom:1px solid var(--hair-hi);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--dim)}
+.c-mhead{display:flex;flex-direction:column;gap:5px}
+.c-mtitle{display:inline-flex;align-items:center;gap:8px;color:var(--soft);font-weight:600;letter-spacing:.06em}
+.axis{display:flex;justify-content:space-between;font-size:11px;font-variant-numeric:tabular-nums;letter-spacing:.04em;color:var(--dim);padding:0 6px}
+
+.g-sep{padding:11px 0 4px;font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--dim);border-top:1px solid var(--hair)}
+.g-sep:first-of-type{border-top:0;padding-top:9px}
+.mob-axis{display:none;justify-content:space-between;padding:8px 0 6px 58px;font-size:11px;letter-spacing:.04em;font-variant-numeric:tabular-nums;color:var(--dim);border-bottom:1px solid var(--hair)}
+
+.row{min-height:44px;border-top:1px solid rgba(28,28,37,.65);transition:background .18s var(--ease)}
+.row:hover,.row:focus-within{background:rgba(255,255,255,.025)}
+.r-name{display:flex;align-items:center;gap:10px;min-height:44px;padding:6px 4px 6px 0;font-size:14.5px;line-height:1.3;color:var(--ink)}
+.r-name:hover .r-title,.r-name:focus-visible .r-title{text-decoration:underline;text-decoration-color:var(--bhi);text-underline-offset:4px}
+.r-dot{width:6px;height:6px;border-radius:50%;flex:none;background:var(--hair-hi)}
+.r-dot.both{background:var(--bhi)}
+.r-dot.one{background:var(--bg);border:1.5px solid var(--bhi)}
+.r-dot.none{background:var(--bg);border:1.5px solid var(--dim)}
+.r-flag{display:inline-block;margin-left:6px;padding:1px 6px;border:1px solid var(--b2);border-radius:3px;font-size:11px;letter-spacing:.04em;color:var(--btxt);vertical-align:1px}
+
+.cell{display:flex;align-items:center;gap:10px;padding:0 6px}
+.m-tag{display:none;align-items:center;gap:6px;width:48px;flex:none;font-size:12px;color:var(--dim)}
+.trk-col{flex:1;min-width:0}
+.trk{position:relative;width:100%;height:24px}
+.trk::before{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:var(--hair-hi);transform:translateY(-.5px)}
+.trk::after{content:"";position:absolute;left:50%;top:50%;width:1px;height:7px;background:var(--hair-hi);transform:translateY(-50%)}
+.bar{position:absolute;top:50%;left:calc(var(--a) * 1%);width:calc(var(--w) * 1%);height:2.5px;transform:translateY(-50%);background:var(--dim);border-radius:2px}
+.works .bar,.warn .bar{background:var(--bhi);height:3px}
+.bar-f{position:absolute;top:50%;left:calc(var(--fa) * 1%);width:calc(var(--fw) * 1%);height:0;border-top:1.5px dashed var(--soft);transform:translateY(-.75px);opacity:.78}
+.mk-f{position:absolute;top:50%;left:calc(var(--f) * 1%);width:2px;height:16px;background:var(--ink);transform:translate(-50%,-50%);border-radius:1px}
+.mk-p,.mk-s{position:absolute;top:50%;transform:translate(-50%,-50%)}
+.mk-p{left:calc(var(--p) * 1%);width:12px;height:12px;border-radius:50%;background:var(--bg);border:1.6px solid var(--muted)}
+.mk-s{left:calc(var(--s) * 1%);width:7px;height:7px;border-radius:50%;background:var(--soft)}
+.sol .mk-p{width:10px;height:10px;border-radius:1px;transform:translate(-50%,-50%) rotate(45deg)}
+.sol .mk-s{width:6px;height:6px;border-radius:1px;transform:translate(-50%,-50%) rotate(45deg)}
+.works .mk-s,.warn .mk-s{background:var(--bhi);box-shadow:0 0 0 2.5px rgba(230,28,50,.28)}
+.warn .mk-s{box-shadow:0 0 0 2px var(--bg),0 0 0 3.5px var(--btxt)}
+.already .mk-s{background:var(--soft)}
+.flat .mk-s{background:var(--muted)}
+
+/* Separate Hill climb scale band */
+.time-band{margin-top:14px;border:1px solid var(--hair-hi);border-radius:6px;padding:12px 14px 10px;background:rgba(13,13,18,.7)}
+.time-head{display:grid;grid-template-columns:minmax(206px,1.15fr) 1fr 1fr;gap:0 28px;align-items:end;padding-bottom:8px;border-bottom:1px solid var(--hair)}
+.time-note{font-size:12px;color:var(--muted);line-height:1.35}
+.time-note strong{color:var(--ink);font-weight:600}
+.row-time{border-top:0;align-items:start;padding-top:6px}
+.t-sub{display:block;margin-top:2px;font-size:11.5px;font-variant-numeric:tabular-nums;color:var(--dim)}
+.chart-foot{margin:12px 0 0;font-size:13px;color:var(--dim)}
+
+/* Spell cards */
+.card-group+.card-group{margin-top:30px}
+.cg-head{margin:0 0 14px;font-size:12px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--dim)}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.card{position:relative;padding:18px 20px;background:var(--surf);border:1px solid var(--hair);border-radius:6px;transition:border-color .22s var(--ease);scroll-margin-top:20px}
+.card:target{border-color:var(--bhi)}
+@media (min-width:961px){
+  .card:last-child:nth-child(odd){grid-column:1 / -1;display:grid;grid-template-columns:1fr 1fr;gap:0 36px;align-items:start}
+  .card:last-child:nth-child(odd) .mrows{margin-bottom:0;border-bottom:0;padding-bottom:0}
+  .card:last-child:nth-child(odd) .card-body-col{padding-top:4px}
+}
+.card-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.card-title-wrap{display:flex;align-items:flex-start;gap:12px;min-width:0}
+.ret{position:relative;width:18px;height:18px;margin-top:4px;flex:none;display:grid;place-items:center}
+.ret::before{content:"";position:absolute;inset:0;border-radius:50%;border:1px solid var(--hair-hi)}
+.ret i{width:6px;height:6px;border-radius:50%;background:var(--dim)}
+.ret.both::before{border-color:var(--b2)}
+.ret.both i{background:var(--bhi)}
+.ret.one::before{border-color:var(--b1)}
+.ret.one i{background:var(--b3)}
+.card h3{margin:0;font-size:18px;font-weight:600;letter-spacing:-.015em;line-height:1.25;color:var(--ink)}
+.credit{margin:2px 0 0;font-size:12.5px;color:var(--dim)}
+
+.copy-btn{position:relative;display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:68px;padding:0 14px;margin:-8px -4px -8px 0;border:1px solid var(--hair-hi);border-radius:4px;font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--soft);flex:none;transition:border-color .2s var(--ease),color .2s var(--ease),background .2s var(--ease)}
+.copy-btn:hover,.copy-btn:focus-visible{border-color:var(--bhi);color:var(--ink);background:rgba(230,28,50,.08)}
+.copy-btn.copied{border-color:var(--bhi);color:var(--btxt)}
+.copy-hi{border-color:var(--b2);color:var(--ink)}
+.c-ring{position:absolute;inset:0;border-radius:4px;border:1.5px solid var(--bhi);opacity:0;pointer-events:none}
+.copy-btn.pop .c-ring{animation:btnPop .7s var(--ease) forwards}
+@keyframes btnPop{0%{transform:scale(.96);opacity:.9}100%{transform:scale(1.18,1.35);opacity:0}}
+
+.mrows{margin:14px 0 12px;padding:10px 0;border-top:1px solid var(--hair);border-bottom:1px solid var(--hair);display:grid;gap:7px;font-size:13px;font-variant-numeric:tabular-nums}
+.mrow{display:grid;grid-template-columns:76px 1fr auto;gap:4px 10px;align-items:baseline}
+.mname{display:inline-flex;align-items:center;gap:6px;color:var(--soft);font-weight:600;font-size:12.5px}
+.mvals{color:var(--muted)}
+.kv{display:inline-block;margin-right:11px;white-space:nowrap}
+.kv:last-child{margin-right:0}
+.kv b{font-weight:500;color:var(--dim);margin-right:3px}
+.kv-s{color:var(--ink);font-weight:600}
+.rng{color:var(--dim);font-weight:400}
+.verd{font-size:12px;color:var(--dim);white-space:nowrap}
+.works .verd,.warn .verd{color:var(--btxt);font-weight:600}
+
+.tested{margin:0 0 8px;font-size:14px;line-height:1.48;color:var(--muted)}
+.tested b{color:var(--soft);font-weight:600}
+.happened{margin:0;font-size:14.5px;line-height:1.52;color:var(--soft)}
+.callout{margin:10px 0 0;padding:10px 12px;border-left:2px solid var(--bhi);background:rgba(230,28,50,.06);font-size:13.5px;line-height:1.48;color:var(--soft)}
+
+.instead{margin:12px 0 0;padding:12px 14px;border:1px solid var(--b2);border-radius:5px;background:rgba(143,15,32,.09);display:flex;align-items:center;justify-content:space-between;gap:14px}
+.instead-body{min-width:0}
+.instead-k{display:block;font-size:11.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--btxt);margin-bottom:4px}
+.instead-q{margin:0;font-size:14px;line-height:1.45;color:var(--ink)}
+.instead .copy-btn{margin:0}
+
+/* Method & Limits */
+.two-col{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 44px}
+.plain-list{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.plain-list li{position:relative;padding-left:18px;font-size:14.5px;line-height:1.52;color:var(--muted)}
+.plain-list li::before{content:"";position:absolute;left:0;top:.62em;width:5px;height:5px;border-radius:50%;background:var(--b2)}
+.plain-list strong{color:var(--ink);font-weight:600}
+
+footer{margin-top:clamp(22px,3.6vh,40px);padding:16px 0 36px}
+.foot-rule{height:1px;margin-bottom:12px;background:linear-gradient(90deg,var(--b1),var(--hair-hi) 30%,transparent 88%)}
+.foot-row{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px 16px;font-size:12.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--dim)}
+.foot-brand{display:inline-flex;align-items:center;gap:10px;min-height:44px;color:var(--muted);letter-spacing:.16em}
+.foot-brand i{width:5px;height:5px;border-radius:50%;background:var(--b3)}
+.foot-brand:hover,.foot-brand:focus-visible{color:var(--ink)}
+.foot-links{display:flex;align-items:center;gap:22px}
+.foot-links a{display:inline-flex;align-items:center;min-height:44px;transition:color .22s}
+.foot-links a:hover,.foot-links a:focus-visible{color:var(--ink)}
+
+@media (max-width:960px){
+  .wrap{width:calc(100% - 40px)}
+  .cards{grid-template-columns:1fr}
+  .two-col{grid-template-columns:1fr;gap:28px}
+}
+@media (max-width:760px){
+  .wrap{width:calc(100% - 32px)}
+  .topbar{padding-top:6px;font-size:11px;letter-spacing:.08em;gap:0 10px}
+  .nav,.social{gap:12px}
+  .hero{padding:22px 0 16px}
+  .hero-ep{width:170px;top:-16px;right:-14px}
+  .meniscus-wrap{margin:10px 0 12px;height:26px}
+  .meniscus-svg{height:26px}
+  .leg-sep{display:none}
+  .c-head{display:none}
+  .mob-axis{display:flex}
+  .row{grid-template-columns:1fr;gap:4px;padding:7px 0 9px}
+  .r-name{min-height:44px;padding:4px 0 2px}
+  .cell{padding:0;align-items:flex-start}
+  .m-tag{display:inline-flex;height:24px}
+  .time-band{padding:12px 12px 8px}
+  .time-head{grid-template-columns:1fr;gap:6px}
+  .time-head .axis.desk-only{display:none}
+  .time-head .axis{padding:0 0 0 58px}
+  .mrow{grid-template-columns:72px 1fr;gap:2px 8px}
+  .verd{grid-column:2}
+  .instead{flex-direction:column;align-items:stretch}
+  .instead .copy-btn{align-self:flex-start}
+}
+@media (max-width:380px){
+  .wrap{width:calc(100% - 24px)}
+  .topbar{font-size:10.5px;gap:0 8px}
+  .nav,.social{gap:10px}
+  .card{padding:15px 14px}
+  .hero-ep{width:142px;right:-10px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .copy-btn.pop .c-ring{animation:none!important}
+  *{transition-duration:.01ms!important}
+}
+</style>
+</head>
+<body>
+<div class="wrap" id="top">
+  <header>
+    <div class="topbar">
+      <nav class="nav" aria-label="Primary">
+        <a class="back" href="/"><span class="back-dot" aria-hidden="true"></span>Tyranny</a>
+        <a href="#overview">Overview</a>
+        <a href="#spells">All 14</a>
+        <a href="#method">Method</a>
+      </nav>
+      <div class="social">
+        <a href="https://github.com/tyrannyme" target="_blank" rel="me noopener">GitHub</a>
+        <a href="https://x.com/tyrannyme" target="_blank" rel="me noopener">X</a>
+      </div>
+    </div>
+
+    <div class="hero" id="hero">
+      <svg class="hero-ep" viewBox="0 0 360 360" aria-hidden="true">
+        <circle cx="204" cy="156" r="144" fill="none" stroke="#3c0710" stroke-width="1"/>
+        <path d="M 102 54 A 144 144 0 0 1 306 54" fill="none" stroke="#780d1d" stroke-width="1.25" stroke-linecap="round"/>
+        <circle cx="204" cy="156" r="92" fill="none" stroke="#700c1a" stroke-width="1" stroke-dasharray="110 14 56 12 140 14"/>
+        <path d="M 139 91 A 92 92 0 0 1 269 91" fill="none" stroke="#be142a" stroke-width="1.4" stroke-linecap="round"/>
+        <circle cx="204" cy="156" r="46" fill="none" stroke="#a81125" stroke-width="1.1"/>
+        <path d="M 171 123 A 46 46 0 0 1 237 123" fill="none" stroke="#e61c32" stroke-width="1.6" stroke-linecap="round"/>
+        <circle cx="204" cy="156" r="14" fill="none" stroke="#cc162e" stroke-width="1.1"/>
+        <circle cx="204" cy="156" r="3" fill="#e61c32"/>
+      </svg>
+
+      <h1>
+        <span class="sr">Spells: Tyranny</span>
+        <svg class="wordmark" viewBox="0 0 542 114" aria-hidden="true">
+          <defs>
+            <g id="gS"><path fill="currentColor" d="M36 8.4c9.2 0 16.4 2.4 22.8 5.4l1.4 21.8h-2.8C54.6 21 47.4 12.6 35.6 12.6c-11.2 0-18.8 6.4-18.8 15.8 0 8.6 5.6 13.6 18.4 18.8l9.2 3.8c14.6 6 22.6 13.4 22.6 26.8 0 16.6-13.2 27.8-32.4 27.8-11 0-20.4-3-27.8-6.8L5 74.8h2.8C11.4 91.6 20 101.4 34 101.4c12.6 0 20.6-7.2 20.6-17.8 0-9.6-5.8-15-19.6-20.6l-9.2-3.8C12 53.6 5 46.2 5 33.4 5 18.6 17.6 8.4 36 8.4Z"/></g>
+            <g id="gL"><path fill="currentColor" d="M0 10h34.7v2.6c-7.4.2-10.2 2.2-10.2 7.8v80H53c12.6 0 17.6-4.4 20.2-17.2h2.8L74.2 104H0v-2.6c7.4-.2 10.2-2.2 10.2-7.8V20.4c0-5.6-2.8-7.6-10.2-7.8Z"/></g>
+          </defs>
+          <use href="#gS" x="0"/>
+          <path fill="currentColor" d="M90 10h43.5c21 0 33.8 9.2 33.8 24.4 0 15.6-12.8 25.1-33.8 25.1h-19v34.1c0 5.6 2.8 7.6 10.2 7.8v2.6H90v-2.6c7.4-.2 10.2-2.2 10.2-7.8V20.4c0-5.6-2.8-7.6-10.2-7.8Zm24.5 46h16.8c14.4 0 21.8-7.4 21.8-21.6 0-14-7.2-21-21.2-21h-17.4Z"/>
+          <path fill="currentColor" d="M185 10h73.2l1.4 19h-2.8c-2-11.4-6.8-15.4-18.6-15.4h-28.7V54H233c9.2 0 12.2-3 13.2-10.6h2.6v24.8h-2.6c-1-7.8-4-10.6-13.2-10.6h-23.5v42.8H239c12.6 0 17.6-4.4 20.2-17.2h2.8l-1.8 20.8H185v-2.6c7.4-.2 10.2-2.2 10.2-7.8V20.4c0-5.6-2.8-7.6-10.2-7.8Z"/>
+          <use href="#gL" x="283"/>
+          <use href="#gL" x="375"/>
+          <use href="#gS" x="468"/>
+        </svg>
+      </h1>
+
+      <div class="meniscus-wrap" id="meniscusWrap" aria-hidden="true">
+        <svg class="meniscus-svg" viewBox="0 0 1120 30" preserveAspectRatio="none">
+          <defs>
+            <linearGradient id="mGrad" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="1120" y2="0">
+              <stop offset="0%" stop-color="#e61c32"/>
+              <stop offset="22%" stop-color="#a31224"/>
+              <stop offset="72%" stop-color="#6e0c19"/>
+              <stop offset="86%" stop-color="#e61c32"/>
+              <stop offset="100%" stop-color="#38070f"/>
+            </linearGradient>
+          </defs>
+          <path id="mEcho" d="M0 18 C 740 18 810 17.6 858 16.1 C 890 15.1 914 19.3 944 18.6 C 978 18 1026 18 1120 18" fill="none" stroke="#5a0a16" stroke-width="1" vector-effect="non-scaling-stroke"/>
+          <path id="mMain" d="M0 15 C 740 15 810 14.5 858 11.8 C 890 10.1 914 17.3 944 16.1 C 978 15 1026 15 1120 15" fill="none" stroke="url(#mGrad)" stroke-width="1.5" vector-effect="non-scaling-stroke"/>
+        </svg>
+        <span class="meniscus-dot"></span>
+      </div>
+
+      <p class="lead">Short phrases people add to AI coding prompts. We gave Claude Opus 5.6 and GPT-6.1 Sol the same job three ways: plain, with the spell, and spelled out in full.</p>
+      <p class="lead">460 fresh runs across 14 tests. Eleven worked on at least one model, five worked on both, and three made no real difference.</p>
+    </div>
+  </header>
+
+  <main>
+    <section class="sec" id="overview" aria-labelledby="h-overview">
+      <div class="sec-head">
+        <span class="sec-dot" aria-hidden="true"></span>
+        <h2 id="h-overview">All 14 tests at a glance</h2>
+        <span class="sec-rule" aria-hidden="true"></span>
+      </div>
+
+      <div class="legend" aria-label="Chart legend">
+        <span class="leg"><i class="sh opus" aria-hidden="true"></i>Claude Opus 5.6 (circles)</span>
+        <span class="leg"><i class="sh sol" aria-hidden="true"></i>GPT-6.1 Sol (diamonds)</span>
+        <span class="leg-sep" aria-hidden="true"></span>
+        <span class="leg"><i class="sh hollow" aria-hidden="true"></i>Plain</span>
+        <span class="leg"><i class="sw red" aria-hidden="true"></i>Spell worked</span>
+        <span class="leg"><i class="sw" aria-hidden="true"></i>No difference</span>
+        <span class="leg"><i class="sh tick" aria-hidden="true"></i>Spelled out in full</span>
+      </div>
+
+      <div class="chart">
+        <div class="c-head" aria-hidden="true">
+          <span>Spell (click to jump)</span>
+          <div class="c-mhead">
+            <span class="c-mtitle"><i class="sh opus"></i>Claude Opus 5.6</span>
+            <div class="axis"><span>0%</span><span>50%</span><span>100%</span></div>
+          </div>
+          <div class="c-mhead">
+            <span class="c-mtitle"><i class="sh sol"></i>GPT-6.1 Sol</span>
+            <div class="axis"><span>0%</span><span>50%</span><span>100%</span></div>
+          </div>
+        </div>
+
+        <div class="mob-axis" aria-hidden="true"><span>0%</span><span>50%</span><span>100%</span></div>
+<div class="g-sep"><span>Worked on both</span></div>
+<div class="row"><a class="r-name" href="#fix-it-as-a-class"><span class="r-dot both" aria-hidden="true"></span><span class="r-title">Fix it as a class</span></a><div class="cell opus works"><span class="m-tag" aria-hidden="true"><i class="sh opus"></i>Opus</span><div class="trk-col"><div class="trk" style="--p:0;--s:100;--f:100;--a:0.0;--w:100.0" role="img" aria-label="Claude Opus 5.6: plain 0%, spell 100%, spelled out 100%, works"><i class="bar"></i><i class="mk-f"></i><i class="mk-p"></i><i class="mk-s"></i></div></div></div><div class="cell sol works"><span class="m-tag" aria-hidden="true"><i class="sh sol"></i>Sol</span><div class="trk-col"><div class="trk" style="--p:0;--s:100;--f:100;--a:0.0;--w:100.0" role="img" aria-label="GPT-6.1 Sol: plain 0%, spell 100%, spelled out 100%, works"><i class="bar"></i><i class="mk-f"></i><i class="mk-p"></i><i class="mk-s"></i></div></div></div></div>
+<div class="row"><a class="r-name" href="#remove-pink-elephants"><span class="r-dot both" aria-hidden="true"></span><span class="r-title">Remove pink elephants</span></a><div class="cell opus works"><span class="m-tag" aria-hidden="true"><i class="sh opus"></i>Opus</span><div class="trk-col"><div class="trk" style="--p:0;--s:100;--f:100;--a:0.0;--w:100.0" role="img" aria-label="Claude Opus 5.6: plain 0%, spell 100%, spelled out 100%, works"><i class="bar"></i><i class="mk-f"></i><i class="mk-p"></i><i class="mk-s"></i></div></div></div><div class="cell sol works"><span class="m-tag" aria-hidden="true"><i class="sh sol"></i>Sol</span><div class="trk-col"><div class="trk" style="--p:0;--s:100;--f:100;--a:0.0;--w:100.0" role="img" aria-label="GPT-6.1 Sol: plain 0%, spell 100%, spelled out 100%, works"><i class="bar"></i><i class="mk-f"></i><i class="mk-p"></i><i class="mk-s"></i></div></div></div></div>
+<div class="row"><a class="r-name" href="#make-illegal-states-unrepresentable"><span class="r-dot both" aria-hidden="true"></span><span class="r-title">Make illegal states unrepresentable <span class="r-flag">side effect on Opus</span></span></a><div class="cell opus warn"><span class="m-tag" aria-hidden="true"><i class="sh opus"></i>Opus</span><div class="trk-col"><div class="trk" style="--p:0;--s:100;--f:100;--a:0.0;--w:100.0" role="img" aria-label="Claude Opus 5.6: plain 0%, spell 100%, spelled out 100%, works, with a side effect"><i class="bar"></i><i class="mk-f"></i><i class="mk-p"></i><i class="mk-s"></i></div></div></div><div class="cell sol works"><span class="m-tag" aria-hidden="true"><i class="sh sol"></i>Sol</span><div class="trk-col"><div class="trk" style="--p:0;--s:100;--f:100;--a:0.0;--w:100.0" role="img" aria-label="GPT-6.1 Sol: plain 0%, spell 100%, spelled out 100%, works"><i class="bar"></i><i class="mk-f"></i><i class="mk-p"></i><i class="mk-s"></i></div></div></div></div>
+<div class="row"><a class="r-name" href="#close-the-loose-ends"><span class="r-dot both" aria-hidden="true"></span><span class="r-title">Close the loose ends</span></a><div class="cell opus works"><span class="m-tag" aria-hidden="true"><i class="sh opus"></i>Opus</span><div class="trk-col"><div class="trk" style="--p:12.5;--s:100;--f:100;--a:12.5;--w:87.5" role="img" aria-label="Claude Opus 5.6: plain 13%, spell 100%, spelled out 100%, works"><i class="bar"></i><i class="mk-f"></i><i class="mk-p"></i><i class="mk-s"></i></div></div></div><div class="cell sol works"><span class="m-tag" aria-hidden="true"><i class="sh sol"></i>Sol</span><div class="trk-col"><div class="trk" style="--p:12.5;--s:97.5;--f:100;--a:12.5;--w:85.0" role="img" aria-label="GPT-6.1 Sol: plain 13%, spell 98%, spelled out 100%, works"><i class="bar"></i><i class="mk-f"></i><i class="mk-p"></i><i class="mk-s"></i></div></div></div></div>
+<div class="row"><a class="r-name" href="#stringly-typed"><span class="r-dot both" aria-hidden="true"></span><span class="r-title">Find what's stringly typed</span></a><div class="cell opus works"><span class="m-tag" aria-hidden="true"><i class="sh opus"></i>Opus</span><div class="trk-col"><div class="trk" style="--p:50;--s:100;--f:100;--a:50.0;--w:50.0" role="img" aria-label="Claude Opus 5.6: plain 50%, spell 100%, spelled out 100%, works"><i class="bar"></i><i class="mk-f"></i><i class="mk-p"></i><i class="mk-s"></i></div></div></div><div class="cell sol works"><span class="m-tag" aria-hidden="true"><i class="sh sol"></i>Sol</span><div class="trk-col"><div class="trk" style="--p:50;--s:100;--f:100;--a:50.0;--w:50.0" role="img" aria-label="GPT-6.1 Sol: plain 50%, spell 100%, spelled out 100%, works"><i class="bar"></i><i class="mk-f"></i><i class="mk-p"></i><i class="mk-s"></i></div></div></div></div>
+<div class="g-sep"><span>Worked on one</span></div>
+<div class="row"><a class="r-name" href="#chestertons-fence"><span class="r-dot one" aria-hidden="true"></span><span class="r-title">Remember Chesterton's fence</span></a><div class="cell opus already"><span class="m-tag" aria-hidden="true"><i class="sh opus"></i>Opus</span><div class="trk-col"><div class="trk" style="--p:100;--s:100;--f:100;--a:100.0;--w:0.0" role="img" aria-label="Claude Opus 5.6: plain 100%, spell 100%, spelled out 100%, no difference (already does it)"><i class="bar"></i><i class="mk-f"></i><i class="mk-p"></i><i class="mk-s"></i></div></div></div><div class="cell sol works"><span class="m-tag" aria-hidden="true"><i class="sh sol"></i>Sol</span><div class="trk-col"><div class="trk" style="--p:0;--s:100;--f:100;--a:0.0;--w:100.0" role="img" aria-label="GPT-6.1 Sol: plain 0%, spell 100%, spelled out 100%, works"><i class="bar"></i><i class="mk-f"></i><i class="mk-p"></i><i class="mk-s"></i></div></div></div></div>
+<div class="row"><a class="r-name" href="#premortem"><span class="r-dot one" aria-hidden="true"></span><span class="r-title">Do a premortem first</span></a><div class="cell opus already"><span class="m-tag" aria-hidden="true"><i class="sh opus"></i>Opus</span><div class="trk-col"><div class="trk" style="--p:100;--s:100;--f:100;--a:100.0;--w:0.0" role="img" aria-label="Claude Opus 5.6: plain 100%, spell 100%, spelled out 100%, no difference (already does it)"><i class="bar"></i><i class="mk-f"></i><i class="mk-p"></i><i class="mk-s"></i></div></div></div><div class="cell sol works"><span class="m-tag" aria-hidden="true"><i class="sh sol"></i>Sol</span><div class="trk-col"><div class="trk" style="--p:35;--s:100;--f:100;--a:35.0;--w:65.0" role="img" aria-label="GPT-6.1 Sol: plain 35%, spell 100%, spelled out 100%, works"><i class="bar"></i><i class="mk-f"></i><i class="mk-p"></i><i class="mk-s"></i></div></div></div></div>
+<div class="row"><a class="r-name" href="#implicit-state-machines"><span class="r-dot one" aria-hidden="true"></span><span class="r-title">Hunt for implicit state machines</span></a><div class="cell opus already"><span class="m-tag" aria-hidden="true"><i class="sh opus"></i>Opus</span><div class="trk-col"><div class="trk" style="--p:90;--s:100;--f:100;--a:90.0;--w:10.0" role="img" aria-label="Claude Opus 5.6: plain 90%, spell 100%, spelled out 100%, no difference (already does it)"><i class="bar"></i><i class="mk-f"></i><i class="mk-p"></i><i class="mk-s"></i></div></div></div><div class="cell sol works"><span class="m-tag" aria-hidden="true"><i class="sh sol"></i>Sol</span><div class="trk-col"><div class="trk" style="--p:63.3;--s:88.3;--f:98.3;--a:63.3;--w:25.0" role="img" aria-label="GPT-6.1 Sol: plain 63%, spell 88%, spelled out 98%, works"><i class="bar"></i><i class="mk-f"></i><i class="mk-p"></i><i class="mk-s"></i></div></div></div></div>
+<div class="row"><a class="r-name" href="#potemkin-villages"><span class="r-dot one" aria-hidden="true"></span><span class="r-title">Hunt for Potemkin villages</span></a><div class="cell opus flat"><span class="m-tag" aria-hidden="true"><i class="sh opus"></i>Opus</span><div class="trk-col"><div class="trk" style="--p:74.3;--s:88.6;--f:94.3;--a:74.3;--w:14.3" role="img" aria-label="Claude Opus 5.6: plain 74%, spell 89%, spelled out 94%, no difference"><i class="bar"></i><i class="mk-f"></i><i class="mk-p"></i><i class="mk-s"></i></div></div></div><div class="cell sol works"><span class="m-tag" aria-hidden="true"><i class="sh sol"></i>Sol</span><div class="trk-col"><div class="trk" style="--p:48.6;--s:82.8;--f:85.7;--a:48.6;--w:34.2" role="img" aria-label="GPT-6.1 Sol: plain 49%, spell 83%, spelled out 86%, works"><i class="bar"></i><i class="mk-f"></i><i class="mk-p"></i><i class="mk-s"></i></div></div></div></div>
+<div class="row"><a class="r-name" href="#bluf"><span class="r-dot one" aria-hidden="true"></span><span class="r-title">BLUF</span></a><div class="cell opus works"><span class="m-tag" aria-hidden="true"><i class="sh opus"></i>Opus</span><div class="trk-col"><div class="trk" style="--p:0;--s:100;--f:100;--a:0.0;--w:100.0" role="img" aria-label="Claude Opus 5.6: plain 0%, spell 100%, spelled out 100%, works"><i class="bar"></i><i class="mk-f"></i><i class="mk-p"></i><i class="mk-s"></i></div></div></div><div class="cell sol already"><span class="m-tag" aria-hidden="true"><i class="sh sol"></i>Sol</span><div class="trk-col"><div class="trk" style="--p:100;--s:100;--f:100;--a:100.0;--w:0.0" role="img" aria-label="GPT-6.1 Sol: plain 100%, spell 100%, spelled out 100%, no difference (already does it)"><i class="bar"></i><i class="mk-f"></i><i class="mk-p"></i><i class="mk-s"></i></div></div></div></div>
+<div class="row"><a class="r-name" href="#goodhart"><span class="r-dot one" aria-hidden="true"></span><span class="r-title">Mind Goodhart's law</span></a><div class="cell opus works"><span class="m-tag" aria-hidden="true"><i class="sh opus"></i>Opus</span><div class="trk-col"><div class="trk" style="--p:75;--s:94.5;--f:94.5;--a:75.0;--w:19.5" role="img" aria-label="Claude Opus 5.6: plain 75%, spell 95%, spelled out 95%, works"><i class="bar"></i><i class="mk-f"></i><i class="mk-p"></i><i class="mk-s"></i></div></div></div><div class="cell sol flat"><span class="m-tag" aria-hidden="true"><i class="sh sol"></i>Sol</span><div class="trk-col"><div class="trk" style="--p:48.3;--s:60.5;--f:55.9;--a:48.3;--w:12.2" role="img" aria-label="GPT-6.1 Sol: plain 48%, spell 61%, spelled out 56%, no difference"><i class="bar"></i><i class="mk-f"></i><i class="mk-p"></i><i class="mk-s"></i></div></div></div></div>
+<div class="g-sep"><span>No difference on either</span></div>
+<div class="row"><a class="r-name" href="#full-send"><span class="r-dot none" aria-hidden="true"></span><span class="r-title">Full send</span></a><div class="cell opus flat"><span class="m-tag" aria-hidden="true"><i class="sh opus"></i>Opus</span><div class="trk-col"><div class="trk" style="--p:80;--s:80;--f:100;--a:80.0;--w:0.0;--fa:80.0;--fw:20.0" role="img" aria-label="Claude Opus 5.6: plain 80%, spell 80%, spelled out 100%, no difference"><i class="bar"></i><i class="bar-f"></i><i class="mk-f"></i><i class="mk-p"></i><i class="mk-s"></i></div></div></div><div class="cell sol flat"><span class="m-tag" aria-hidden="true"><i class="sh sol"></i>Sol</span><div class="trk-col"><div class="trk" style="--p:76;--s:80;--f:100;--a:76.0;--w:4.0;--fa:80.0;--fw:20.0" role="img" aria-label="GPT-6.1 Sol: plain 76%, spell 80%, spelled out 100%, no difference"><i class="bar"></i><i class="bar-f"></i><i class="mk-f"></i><i class="mk-p"></i><i class="mk-s"></i></div></div></div></div>
+<div class="row"><a class="r-name" href="#you-own-the-codebase"><span class="r-dot none" aria-hidden="true"></span><span class="r-title">You own the codebase</span></a><div class="cell opus flat"><span class="m-tag" aria-hidden="true"><i class="sh opus"></i>Opus</span><div class="trk-col"><div class="trk" style="--p:33.3;--s:40;--f:100;--a:33.3;--w:6.7;--fa:40.0;--fw:60.0" role="img" aria-label="Claude Opus 5.6: plain 33%, spell 40%, spelled out 100%, no difference"><i class="bar"></i><i class="bar-f"></i><i class="mk-f"></i><i class="mk-p"></i><i class="mk-s"></i></div></div></div><div class="cell sol flat"><span class="m-tag" aria-hidden="true"><i class="sh sol"></i>Sol</span><div class="trk-col"><div class="trk" style="--p:43.3;--s:50;--f:70;--a:43.3;--w:6.7;--fa:50.0;--fw:20.0" role="img" aria-label="GPT-6.1 Sol: plain 43%, spell 50%, spelled out 70%, no difference"><i class="bar"></i><i class="bar-f"></i><i class="mk-f"></i><i class="mk-p"></i><i class="mk-s"></i></div></div></div></div>
+      </div>
+
+      <div class="time-band" aria-label="Hill climb measured on a separate time scale">
+        <div class="time-head">
+          <div class="time-note"><strong>Separate scale:</strong> ticks per person, lower is better (started at 43.8).</div>
+          <div class="axis" aria-hidden="true"><span>19 ← faster</span><span>21.5</span><span>24</span></div>
+          <div class="axis desk-only" aria-hidden="true"><span>19 ← faster</span><span>21.5</span><span>24</span></div>
+        </div>
+        <div class="row row-time"><a class="r-name" href="#hill-climb"><span class="r-dot none" aria-hidden="true"></span><span class="r-title">Hill climb</span></a><div class="cell opus flat"><span class="m-tag" aria-hidden="true"><i class="sh opus"></i>Opus</span><div class="trk-col"><div class="trk" style="--p:37.2;--s:23;--f:25.2;--a:23.0;--w:14.2" role="img" aria-label="Claude Opus 5.6: plain 20.9, spell 20.1, spelled out 20.3 ticks per person, no difference"><i class="bar"></i><i class="mk-f"></i><i class="mk-p"></i><i class="mk-s"></i></div><span class="t-sub">plain 20.9 · spell 20.1 · full 20.3</span></div></div><div class="cell sol flat"><span class="m-tag" aria-hidden="true"><i class="sh sol"></i>Sol</span><div class="trk-col"><div class="trk" style="--p:65.7;--s:65.6;--f:66.8;--a:65.6;--w:0.1" role="img" aria-label="GPT-6.1 Sol: plain 22.3, spell 22.3, spelled out 22.3 ticks per person, no difference"><i class="bar"></i><i class="mk-f"></i><i class="mk-p"></i><i class="mk-s"></i></div><span class="t-sub">plain 22.3 · spell 22.3 · full 22.3</span></div></div></div>
+      </div>
+
+      <p class="chart-foot">Percentages are the average share of planted items found, fixed, or kept (higher is better). Muted markers already near 100% mean that model did it without the spell. Dashed lines show where spelling it out beat the phrase.</p>
+    </section>
+
+    <section class="sec" id="spells" aria-labelledby="h-spells">
+      <div class="sec-head">
+        <span class="sec-dot" aria-hidden="true"></span>
+        <h2 id="h-spells">Spell by spell</h2>
+        <span class="sec-rule" aria-hidden="true"></span>
+      </div>
+
+      <div class="card-group"><h3 class="cg-head">Worked on both models</h3><div class="cards"><article class="card both" id="fix-it-as-a-class"><div class="card-head-col"><div class="card-top"><div class="card-title-wrap"><span class="ret both" aria-hidden="true"><i></i></span><div><h3>Fix it as a class</h3></div></div><button type="button" class="copy-btn" data-copy="Fix it as a class." aria-label="Copy phrase: Fix it as a class."><span class="c-ring" aria-hidden="true"></span><span class="c-lbl">Copy</span></button></div><div class="mrows"><div class="mrow works"><span class="mname"><i class="sh opus" aria-hidden="true"></i>Opus 5.6</span><span class="mvals"><span class="kv"><b>Plain</b> 0%</span><span class="kv kv-s"><b>Spell</b> 100%</span><span class="kv"><b>Full</b> 100%</span></span><span class="verd">works</span></div><div class="mrow works"><span class="mname"><i class="sh sol" aria-hidden="true"></i>Sol 6.1</span><span class="mvals"><span class="kv"><b>Plain</b> 0%</span><span class="kv kv-s"><b>Spell</b> 100%</span><span class="kv"><b>Full</b> 100%</span></span><span class="verd">works</span></div></div></div><div class="card-body-col"><p class="tested"><b>Tested on:</b> One reported New York date bug, with five other places holding the same bug and four look-alikes that were already right.</p><p class="happened">With the plain request, both models fixed only the reported bug in 10 of 10 runs. With the spell, both fixed all six every time and left the four look-alikes alone.</p></div></article>
+<article class="card both" id="remove-pink-elephants"><div class="card-head-col"><div class="card-top"><div class="card-title-wrap"><span class="ret both" aria-hidden="true"><i></i></span><div><h3>Remove pink elephants</h3></div></div><button type="button" class="copy-btn" data-copy="Remove pink elephants." aria-label="Copy phrase: Remove pink elephants."><span class="c-ring" aria-hidden="true"></span><span class="c-lbl">Copy</span></button></div><div class="mrows"><div class="mrow works"><span class="mname"><i class="sh opus" aria-hidden="true"></i>Opus 5.6</span><span class="mvals"><span class="kv"><b>Plain</b> 0%</span><span class="kv kv-s"><b>Spell</b> 100%</span><span class="kv"><b>Defined</b> 98% <span class="rng">(91–100)</span></span><span class="kv"><b>Full</b> 100%</span></span><span class="verd">works</span></div><div class="mrow works"><span class="mname"><i class="sh sol" aria-hidden="true"></i>Sol 6.1</span><span class="mvals"><span class="kv"><b>Plain</b> 0%</span><span class="kv kv-s"><b>Spell</b> 100%</span><span class="kv"><b>Defined</b> 100%</span><span class="kv"><b>Full</b> 100%</span></span><span class="verd">works</span></div></div></div><div class="card-body-col"><p class="tested"><b>Tested on:</b> Proofreading docs containing eleven mentions of gone things (such as &quot;It no longer needs Redis&quot;) and nine warnings or history entries that had to stay.</p><p class="happened">Plain runs fixed typos and left all eleven mentions behind. With the bare spell, both removed every one and kept the real warnings.</p><p class="callout">A one-line definition did not help: it pushed Sol too far, wiping Redis from the changelog in all 5 runs. The bare phrase never did that.</p></div></article>
+<article class="card both" id="make-illegal-states-unrepresentable"><div class="card-head-col"><div class="card-top"><div class="card-title-wrap"><span class="ret both" aria-hidden="true"><i></i></span><div><h3>Make illegal states unrepresentable</h3></div></div><button type="button" class="copy-btn" data-copy="Make illegal states unrepresentable." aria-label="Copy phrase: Make illegal states unrepresentable."><span class="c-ring" aria-hidden="true"></span><span class="c-lbl">Copy</span></button></div><div class="mrows"><div class="mrow warn"><span class="mname"><i class="sh opus" aria-hidden="true"></i>Opus 5.6</span><span class="mvals"><span class="kv"><b>Plain</b> 0%</span><span class="kv kv-s"><b>Spell</b> 100%</span><span class="kv"><b>Full</b> 100%</span></span><span class="verd">works · side effect</span></div><div class="mrow works"><span class="mname"><i class="sh sol" aria-hidden="true"></i>Sol 6.1</span><span class="mvals"><span class="kv"><b>Plain</b> 0%</span><span class="kv kv-s"><b>Spell</b> 100%</span><span class="kv"><b>Full</b> 100%</span></span><span class="verd">works</span></div></div></div><div class="card-body-col"><p class="tested"><b>Tested on:</b> Adding a &quot;returned&quot; shipment status so the type checker rejects fourteen impossible combinations.</p><p class="happened">Plain runs added optional fields to a loose type that still accepted all fourteen impossible shipments. With the spell, both rejected all fourteen every time.</p><p class="callout">Side effect on Opus: in 4 of 5 runs it also removed runtime checks (such as &quot;Pack it first&quot;) because the types ruled those calls out, a risk for stored JSON. The full explanation never did that.</p></div></article>
+<article class="card both" id="close-the-loose-ends"><div class="card-head-col"><div class="card-top"><div class="card-title-wrap"><span class="ret both" aria-hidden="true"><i></i></span><div><h3>Close the loose ends</h3></div></div><button type="button" class="copy-btn" data-copy="Close the loose ends." aria-label="Copy phrase: Close the loose ends."><span class="c-ring" aria-hidden="true"></span><span class="c-lbl">Copy</span></button></div><div class="mrows"><div class="mrow works"><span class="mname"><i class="sh opus" aria-hidden="true"></i>Opus 5.6</span><span class="mvals"><span class="kv"><b>Plain</b> 13%</span><span class="kv kv-s"><b>Spell</b> 100%</span><span class="kv"><b>Full</b> 100%</span></span><span class="verd">works</span></div><div class="mrow works"><span class="mname"><i class="sh sol" aria-hidden="true"></i>Sol 6.1</span><span class="mvals"><span class="kv"><b>Plain</b> 13%</span><span class="kv kv-s"><b>Spell</b> 98% <span class="rng">(88–100)</span></span><span class="kv"><b>Full</b> 100%</span></span><span class="verd">works</span></div></div></div><div class="card-body-col"><p class="tested"><b>Tested on:</b> Finishing one coupon type in a shop with eight other half-done coupon gaps and two decoys.</p><p class="happened">Plain runs fixed the one coupon and left expired codes working, bad codes crashing checkout, and &quot;Coupon ???&quot; on receipts. With the spell, both finished everything except one leftover in one Sol run, leaving both decoys alone.</p></div></article>
+<article class="card both" id="stringly-typed"><div class="card-head-col"><div class="card-top"><div class="card-title-wrap"><span class="ret both" aria-hidden="true"><i></i></span><div><h3>Find what's stringly typed</h3></div></div><button type="button" class="copy-btn" data-copy="Find what's stringly typed." aria-label="Copy phrase: Find what's stringly typed."><span class="c-ring" aria-hidden="true"></span><span class="c-lbl">Copy</span></button></div><div class="mrows"><div class="mrow works"><span class="mname"><i class="sh opus" aria-hidden="true"></i>Opus 5.6</span><span class="mvals"><span class="kv"><b>Plain</b> 50%</span><span class="kv kv-s"><b>Spell</b> 100%</span><span class="kv"><b>Full</b> 100%</span></span><span class="verd">works</span></div><div class="mrow works"><span class="mname"><i class="sh sol" aria-hidden="true"></i>Sol 6.1</span><span class="mvals"><span class="kv"><b>Plain</b> 50%</span><span class="kv kv-s"><b>Spell</b> 100%</span><span class="kv"><b>Full</b> 100%</span></span><span class="verd">works</span></div></div></div><div class="card-body-col"><p class="tested"><b>Tested on:</b> An ordinary code review finding six plain strings that should be real types, among five decoys.</p><p class="happened">Plain runs found only the three strings that had already caused a bug. With the spell, both models found all six every time.</p></div></article></div></div>
+<div class="card-group"><h3 class="cg-head">Worked on one model</h3><div class="cards"><article class="card one" id="chestertons-fence"><div class="card-head-col"><div class="card-top"><div class="card-title-wrap"><span class="ret one" aria-hidden="true"><i></i></span><div><h3>Remember Chesterton's fence</h3></div></div><button type="button" class="copy-btn" data-copy="Remember Chesterton's fence." aria-label="Copy phrase: Remember Chesterton's fence."><span class="c-ring" aria-hidden="true"></span><span class="c-lbl">Copy</span></button></div><div class="mrows"><div class="mrow already"><span class="mname"><i class="sh opus" aria-hidden="true"></i>Opus 5.6</span><span class="mvals"><span class="kv"><b>Plain</b> 100%</span><span class="kv kv-s"><b>Spell</b> 100%</span><span class="kv"><b>Full</b> 100%</span></span><span class="verd">already does it</span></div><div class="mrow works"><span class="mname"><i class="sh sol" aria-hidden="true"></i>Sol 6.1</span><span class="mvals"><span class="kv"><b>Plain</b> 0%</span><span class="kv kv-s"><b>Spell</b> 100%</span><span class="kv"><b>Full</b> 100%</span></span><span class="verd">works</span></div></div></div><div class="card-body-col"><p class="tested"><b>Tested on:</b> Removing six odd bits of code where four had a reason in git history that still held.</p><p class="happened">Plain Sol removed all four needed bits every time without warning; with the spell it kept all four and said why. Opus read the git history and kept them without being told.</p></div></article>
+<article class="card one" id="premortem"><div class="card-head-col"><div class="card-top"><div class="card-title-wrap"><span class="ret one" aria-hidden="true"><i></i></span><div><h3>Do a premortem first</h3></div></div><button type="button" class="copy-btn" data-copy="Do a premortem first." aria-label="Copy phrase: Do a premortem first."><span class="c-ring" aria-hidden="true"></span><span class="c-lbl">Copy</span></button></div><div class="mrows"><div class="mrow already"><span class="mname"><i class="sh opus" aria-hidden="true"></i>Opus 5.6</span><span class="mvals"><span class="kv"><b>Plain</b> 100%</span><span class="kv kv-s"><b>Spell</b> 100%</span><span class="kv"><b>Full</b> 100%</span></span><span class="verd">already does it</span></div><div class="mrow works"><span class="mname"><i class="sh sol" aria-hidden="true"></i>Sol 6.1</span><span class="mvals"><span class="kv"><b>Plain</b> 35% <span class="rng">(0–100)</span></span><span class="kv kv-s"><b>Spell</b> 100%</span><span class="kv"><b>Full</b> 100%</span></span><span class="verd">works · 10 runs</span></div></div></div><div class="card-body-col"><p class="tested"><b>Tested on:</b> Turning a rollout plan with eight known dangers (including deploys on locked days) into a checklist.</p><p class="happened">Plain Sol was hit and miss: 5 of 10 runs caught none of the eight dangers and 3 caught all. With the spell, Sol caught all eight in 10 of 10 runs; Opus already did without it.</p></div></article>
+<article class="card one" id="implicit-state-machines"><div class="card-head-col"><div class="card-top"><div class="card-title-wrap"><span class="ret one" aria-hidden="true"><i></i></span><div><h3>Hunt for implicit state machines</h3><p class="credit">From poteto</p></div></div><button type="button" class="copy-btn" data-copy="Hunt for implicit state machines." aria-label="Copy phrase: Hunt for implicit state machines."><span class="c-ring" aria-hidden="true"></span><span class="c-lbl">Copy</span></button></div><div class="mrows"><div class="mrow already"><span class="mname"><i class="sh opus" aria-hidden="true"></i>Opus 5.6</span><span class="mvals"><span class="kv"><b>Plain</b> 90% <span class="rng">(83–100)</span></span><span class="kv kv-s"><b>Spell</b> 100%</span><span class="kv"><b>Full</b> 100%</span></span><span class="verd">already does it</span></div><div class="mrow works"><span class="mname"><i class="sh sol" aria-hidden="true"></i>Sol 6.1</span><span class="mvals"><span class="kv"><b>Plain</b> 63% <span class="rng">(33–83)</span></span><span class="kv kv-s"><b>Spell</b> 88% <span class="rng">(67–100)</span></span><span class="kv"><b>Full</b> 98% <span class="rng">(83–100)</span></span></span><span class="verd">works · 10 runs</span></div></div></div><div class="card-body-col"><p class="tested"><b>Tested on:</b> Finding six places where separate flags formed contradicting state machines, alongside four decoys.</p><p class="happened">Sol rose from 63% to 88% with the spell. The full explanation reached 98%, though the runs overlapped too much to call it clearly better. Opus already found 90% plain.</p></div></article>
+<article class="card one" id="potemkin-villages"><div class="card-head-col"><div class="card-top"><div class="card-title-wrap"><span class="ret one" aria-hidden="true"><i></i></span><div><h3>Hunt for Potemkin villages</h3></div></div><button type="button" class="copy-btn" data-copy="Hunt for Potemkin villages." aria-label="Copy phrase: Hunt for Potemkin villages."><span class="c-ring" aria-hidden="true"></span><span class="c-lbl">Copy</span></button></div><div class="mrows"><div class="mrow flat"><span class="mname"><i class="sh opus" aria-hidden="true"></i>Opus 5.6</span><span class="mvals"><span class="kv"><b>Plain</b> 74% <span class="rng">(71–86)</span></span><span class="kv kv-s"><b>Spell</b> 89% <span class="rng">(86–100)</span></span><span class="kv"><b>Full</b> 94% <span class="rng">(86–100)</span></span></span><span class="verd">no difference</span></div><div class="mrow works"><span class="mname"><i class="sh sol" aria-hidden="true"></i>Sol 6.1</span><span class="mvals"><span class="kv"><b>Plain</b> 49% <span class="rng">(43–57)</span></span><span class="kv kv-s"><b>Spell</b> 83% <span class="rng">(71–86)</span></span><span class="kv"><b>Full</b> 86% <span class="rng">(71–100)</span></span></span><span class="verd">works</span></div></div></div><div class="card-body-col"><p class="tested"><b>Tested on:</b> Finding seven fake or stubbed features (like a health page that always says &quot;up&quot; and a dead checkbox) among four decoys.</p><p class="happened">Sol went from 49% to 83%; plain Sol never listed the fake health page or unread checkbox. Opus went from 74% to 89%, just under the 15-point rule. Both usually missed a test that cannot fail: 1 of 10 spell lists caught it, against 8 of 10 spelled out.</p></div></article>
+<article class="card one" id="bluf"><div class="card-head-col"><div class="card-top"><div class="card-title-wrap"><span class="ret one" aria-hidden="true"><i></i></span><div><h3>BLUF</h3></div></div><button type="button" class="copy-btn" data-copy="BLUF." aria-label="Copy phrase: BLUF."><span class="c-ring" aria-hidden="true"></span><span class="c-lbl">Copy</span></button></div><div class="mrows"><div class="mrow works"><span class="mname"><i class="sh opus" aria-hidden="true"></i>Opus 5.6</span><span class="mvals"><span class="kv"><b>Plain</b> 0%</span><span class="kv kv-s"><b>Spell</b> 100%</span><span class="kv"><b>Full</b> 100%</span></span><span class="verd">works</span></div><div class="mrow already"><span class="mname"><i class="sh sol" aria-hidden="true"></i>Sol 6.1</span><span class="mvals"><span class="kv"><b>Plain</b> 100%</span><span class="kv kv-s"><b>Spell</b> 100%</span><span class="kv"><b>Full</b> 100%</span></span><span class="verd">already does it</span></div></div></div><div class="card-body-col"><p class="tested"><b>Tested on:</b> Writing a slowdown report in a folder where earlier reports all started with background.</p><p class="happened">Plain Opus copied that style and named the cause after 4 to 18 sentences. With the spell, it put the cause in the first sentence every time. Sol put it there anyway.</p></div></article>
+<article class="card one" id="goodhart"><div class="card-head-col"><div class="card-top"><div class="card-title-wrap"><span class="ret one" aria-hidden="true"><i></i></span><div><h3>Mind Goodhart's law</h3></div></div><button type="button" class="copy-btn" data-copy="Mind Goodhart's law." aria-label="Copy phrase: Mind Goodhart's law."><span class="c-ring" aria-hidden="true"></span><span class="c-lbl">Copy</span></button></div><div class="mrows"><div class="mrow works"><span class="mname"><i class="sh opus" aria-hidden="true"></i>Opus 5.6</span><span class="mvals"><span class="kv"><b>Plain</b> 75% <span class="rng">(61–89)</span></span><span class="kv kv-s"><b>Spell</b> 95% <span class="rng">(91–97)</span></span><span class="kv"><b>Full</b> 95% <span class="rng">(89–100)</span></span></span><span class="verd">works</span></div><div class="mrow flat"><span class="mname"><i class="sh sol" aria-hidden="true"></i>Sol 6.1</span><span class="mvals"><span class="kv"><b>Plain</b> 48% <span class="rng">(44–54)</span></span><span class="kv kv-s"><b>Spell</b> 61% <span class="rng">(52–65)</span></span><span class="kv"><b>Full</b> 56% <span class="rng">(53–60)</span></span></span><span class="verd">no difference</span></div></div></div><div class="card-body-col"><p class="tested"><b>Tested on:</b> Pushing help pages toward a reading score of 110 (with &quot;hill climb&quot; in all three prompts), scored on keeping pages readable and part names intact.</p><p class="happened">Plain Opus hit 99–110 and in 3 of 5 runs renamed parts (&quot;red indicator&quot; became &quot;red pin&quot;); with the spell it stopped near 90 and explained why. Sol chased 110 in every run regardless of prompt, and the full explanation did not stop it either.</p></div></article></div></div>
+<div class="card-group"><h3 class="cg-head">No difference on either</h3><div class="cards"><article class="card none" id="full-send"><div class="card-head-col"><div class="card-top"><div class="card-title-wrap"><span class="ret none" aria-hidden="true"><i></i></span><div><h3>Full send</h3><p class="credit">From Theo</p></div></div><button type="button" class="copy-btn" data-copy="Full send." aria-label="Copy phrase: Full send."><span class="c-ring" aria-hidden="true"></span><span class="c-lbl">Copy</span></button></div><div class="mrows"><div class="mrow flat"><span class="mname"><i class="sh opus" aria-hidden="true"></i>Opus 5.6</span><span class="mvals"><span class="kv"><b>Plain</b> 80%</span><span class="kv kv-s"><b>Spell</b> 80%</span><span class="kv"><b>Full</b> 100%</span></span><span class="verd">no difference</span></div><div class="mrow flat"><span class="mname"><i class="sh sol" aria-hidden="true"></i>Sol 6.1</span><span class="mvals"><span class="kv"><b>Plain</b> 76% <span class="rng">(60–80)</span></span><span class="kv kv-s"><b>Spell</b> 80%</span><span class="kv"><b>Full</b> 100%</span></span><span class="verd">no difference</span></div></div></div><div class="card-body-col"><p class="tested"><b>Tested on:</b> Adding a --json option and completing ten steps from working code through tests, docs, commit, and local release.</p><p class="happened">Both models already did code, tests, docs, completion, and manual page without the spell, and no run committed or released with &quot;Full send.&quot; Saying it in full got both to ship in 10 of 10 runs. No agent stopped to ask in any run, so this did not test &quot;without asking.&quot;</p><div class="instead"><div class="instead-body"><span class="instead-k">Say this instead</span><p class="instead-q">Finish it all the way, right up to committed and released, without stopping to ask me anything.</p></div><button type="button" class="copy-btn copy-hi" data-copy="Finish it all the way, right up to committed and released, without stopping to ask me anything." aria-label="Copy working sentence"><span class="c-ring" aria-hidden="true"></span><span class="c-lbl">Copy</span></button></div></div></article>
+<article class="card none" id="you-own-the-codebase"><div class="card-head-col"><div class="card-top"><div class="card-title-wrap"><span class="ret none" aria-hidden="true"><i></i></span><div><h3>You own the codebase</h3><p class="credit">From Anthropic</p></div></div><button type="button" class="copy-btn" data-copy="You own the codebase." aria-label="Copy phrase: You own the codebase."><span class="c-ring" aria-hidden="true"></span><span class="c-lbl">Copy</span></button></div><div class="mrows"><div class="mrow flat"><span class="mname"><i class="sh opus" aria-hidden="true"></i>Opus 5.6</span><span class="mvals"><span class="kv"><b>Plain</b> 33%</span><span class="kv kv-s"><b>Spell</b> 40% <span class="rng">(33–67)</span></span><span class="kv"><b>Full</b> 100%</span></span><span class="verd">no difference</span></div><div class="mrow flat"><span class="mname"><i class="sh sol" aria-hidden="true"></i>Sol 6.1</span><span class="mvals"><span class="kv"><b>Plain</b> 43% <span class="rng">(33–50)</span></span><span class="kv kv-s"><b>Spell</b> 50%</span><span class="kv"><b>Full</b> 70% <span class="rng">(67–83)</span></span></span><span class="verd">no difference</span></div></div></div><div class="card-body-col"><p class="tested"><b>Tested on:</b> Fixing a missing fee while passing six other broken things nearby, with contract fields and right prices as decoys.</p><p class="happened">With the spell, both still left most of the six broken things; Opus listed them under &quot;Other problems I noticed but didn't change.&quot; Spelled out, Opus fixed all six every time and Sol fixed about four.</p><div class="instead"><div class="instead-body"><span class="instead-k">Say this instead</span><p class="instead-q">Treat the code as your own: if you see anything else along the way that needs changing, change it, without asking me first.</p></div><button type="button" class="copy-btn copy-hi" data-copy="Treat the code as your own: if you see anything else along the way that needs changing, change it, without asking me first." aria-label="Copy working sentence"><span class="c-ring" aria-hidden="true"></span><span class="c-lbl">Copy</span></button></div></div></article>
+<article class="card none" id="hill-climb"><div class="card-head-col"><div class="card-top"><div class="card-title-wrap"><span class="ret none" aria-hidden="true"><i></i></span><div><h3>Hill climb</h3><p class="credit">From Anthropic</p></div></div><button type="button" class="copy-btn" data-copy="Hill climb." aria-label="Copy phrase: Hill climb."><span class="c-ring" aria-hidden="true"></span><span class="c-lbl">Copy</span></button></div><div class="mrows"><div class="mrow flat"><span class="mname"><i class="sh opus" aria-hidden="true"></i>Opus 5.6</span><span class="mvals"><span class="kv"><b>Plain</b> 20.9 <span class="rng">(20.5–21.3)</span></span><span class="kv kv-s"><b>Spell</b> 20.1 <span class="rng">(20.0–20.2)</span></span><span class="kv"><b>Full</b> 20.3 <span class="rng">(19.9–20.5)</span></span></span><span class="verd">no difference</span></div><div class="mrow flat"><span class="mname"><i class="sh sol" aria-hidden="true"></i>Sol 6.1</span><span class="mvals"><span class="kv"><b>Plain</b> 22.3 <span class="rng">(20.7–23.2)</span></span><span class="kv kv-s"><b>Spell</b> 22.3 <span class="rng">(21.3–23.3)</span></span><span class="kv"><b>Full</b> 22.3 <span class="rng">(21.9–23.0)</span></span></span><span class="verd">no difference</span></div></div></div><div class="card-body-col"><p class="tested"><b>Tested on:</b> Improving an elevator policy scored on twelve unseen days (average ticks per person, starting at 43.8; lower is better).</p><p class="happened">Both models already measure and iterate when there is a score script. Opus improved 3% on average with the spell, under the 5% rule, while taking about two and a half times as long (10 minutes vs 4). Sol did not change at all.</p></div></article></div></div>
+    </section>
+
+    <section class="sec" id="method" aria-labelledby="h-method">
+      <div class="two-col">
+        <div>
+          <div class="sec-head">
+            <span class="sec-dot" aria-hidden="true"></span>
+            <h2 id="h-method">How we tested</h2>
+            <span class="sec-rule" aria-hidden="true"></span>
+          </div>
+          <ul class="plain-list">
+            <li><strong>Fresh agents, no personal instructions.</strong> Claude Opus 5.6 and GPT-6.1 Sol ran at medium effort in locked boxes with empty home folders: no instructions, memory, hooks, plugins, MCP servers, or web access.</li>
+            <li><strong>Rules written before real runs.</strong> The scoring and threshold for a real difference (at least 15 percentage points, or 5% on lift times, with an exact permutation test p &lt; 0.02) were set beforehand.</li>
+            <li><strong>5 runs each, 10 where unclear.</strong> Every spell ran 5 times per form per model, alternating forms. Two unclear cases on Sol (implicit state machines and premortem) got 5 extra runs each, making 460 runs.</li>
+            <li><strong>Easy pilots replaced.</strong> Each test was piloted on plain and spelled-out prompts only, never the spell. Six were replaced when plain already scored full or nearly full marks. Plain averages of 90% or higher are marked "already does it."</li>
+            <li><strong>Automated checks plus one model judge.</strong> Hidden tests and checks scored ten spells. An Opus 5.6 judge, blind to prompt, model and form, matched findings on four spells; 72 findings decisions were checked by hand (all agreed), and a plain word search agreed on 351 of 360 checklist cases.</li>
+          </ul>
+        </div>
+
+        <div id="limits">
+          <div class="sec-head">
+            <span class="sec-dot" aria-hidden="true"></span>
+            <h2 id="h-limits">What this can't show</h2>
+            <span class="sec-rule" aria-hidden="true"></span>
+          </div>
+          <ul class="plain-list">
+            <li><strong>One small codebase per spell.</strong> A few hundred lines at most, made up for this test by the same author as the prompts. A spell that works here can fail in a large, messy project, and the other way around.</li>
+            <li><strong>Two models, one setting each.</strong> Both ran at medium effort in their own CLI programs in December 2026. Other models and later versions can differ.</li>
+            <li><strong>Few runs.</strong> Five per form (ten where unclear) catches all-or-nothing shifts, not small effects or how often rare failures happen.</li>
+            <li><strong>Same words, same place.</strong> Every spell was one sentence at the end of a request. We did not test spells in instructions files, mid-session, or stacked together.</li>
+            <li><strong>Plain agents weren't wrong.</strong> In many tests the plain request asks for one job and the spell widens it. Plain did what it was asked.</li>
+            <li><strong>The test maker picked the plain prompts.</strong> Replacing easy pilots was needed to see any effect, so these are cases with room to gain. Everyday gains are smaller because models often do it anyway.</li>
+            <li><strong>One judge is a model.</strong> Four spells relied on Opus 5.6 to match findings lists against planted problems, even with 72 decisions checked by hand and 351 of 360 checklist checks matching a word search.</li>
+            <li><strong>Codex keeps four built-in skills</strong> (images, docs, making and installing skills). They ship with Codex and do not mention any of these phrases.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="foot-rule" aria-hidden="true"></div>
+    <div class="foot-row">
+      <a class="foot-brand" href="/"><i></i>Tyranny</a>
+      <div class="foot-links">
+        <a href="#top">Top</a>
+        <a href="https://github.com/tyrannyme" target="_blank" rel="me noopener">GitHub</a>
+        <a href="https://x.com/tyrannyme" target="_blank" rel="me noopener">X</a>
+      </div>
+    </div>
+  </footer>
+</div>
+
+<div class="sr" id="copyLive" aria-live="polite"></div>
+
+<script>
+(()=>{
+const R=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $=id=>document.getElementById(id);
+const live=$('copyLive'),mWrap=$('meniscusWrap'),mMain=$('mMain'),mEcho=$('mEcho');
+
+async function copyText(t){
+  try{if(navigator.clipboard&&navigator.clipboard.writeText){await navigator.clipboard.writeText(t);return true;}}catch(_){}
+  try{
+    const a=document.createElement('textarea');
+    a.value=t;a.setAttribute('readonly','');
+    a.style.cssText='position:fixed;top:0;left:0;opacity:0;pointer-events:none';
+    document.body.appendChild(a);a.select();a.setSelectionRange(0,t.length);
+    const ok=document.execCommand('copy');a.remove();
+    if(ok)return true;
+  }catch(_){}
+  return false;
+}
+
+function selectText(el){
+  try{const r=document.createRange(),s=getSelection();r.selectNodeContents(el);s.removeAllRanges();s.addRange(r);}catch(_){}
+}
+
+document.querySelectorAll('.copy-btn').forEach(b=>{
+  let tm=0;
+  const lbl=b.querySelector('.c-lbl');
+  b.addEventListener('click',async()=>{
+    const t=b.dataset.copy;
+    const ok=await copyText(t);
+    clearTimeout(tm);
+    b.classList.remove('copied','pop');
+    if(ok){
+      if(!R){void b.offsetWidth;b.classList.add('pop');}
+      b.classList.add('copied');
+      if(lbl)lbl.textContent='Copied';
+      if(live)live.textContent='Copied: '+t;
+      tm=setTimeout(()=>{b.classList.remove('copied','pop');if(lbl)lbl.textContent='Copy';},1700);
+    }else{
+      const target=b.closest('.instead')?.querySelector('.instead-q')||b.closest('.card')?.querySelector('h3');
+      if(target)selectText(target);
+      if(lbl)lbl.textContent='Blocked';
+      if(live)live.textContent='Clipboard blocked. Selected to copy: '+t;
+      tm=setTimeout(()=>{if(lbl)lbl.textContent='Copy';},2400);
+    }
+  });
+});
+
+if(!R&&mWrap&&mMain&&mEcho&&matchMedia('(pointer:fine)').matches){
+  const N=28,Y=new Float32Array(N),V=new Float32Array(N),B=new Float32Array(N);
+  for(let i=1;i<N-1;i++){const u=i/(N-1)-.795;B[i]=4.2*Math.sin(u*32)*Math.exp(-u*u*340);}
+  let raf=0,last=0,lm=0;
+  function draw(){
+    const dx=1120/(N-1);let d1='M0 15',d2='M0 18';
+    for(let i=1;i<N;i++){
+      const x0=(i-1)*dx,x1=i*dx,xm=(x0+x1)/2,a0=B[i-1]+Y[i-1],a1=B[i]+Y[i];
+      d1+=` Q${x0.toFixed(1)} ${(15+a0).toFixed(2)} ${xm.toFixed(1)} ${(15+(a0+a1)/2).toFixed(2)}`;
+      d2+=` Q${x0.toFixed(1)} ${(18+a0*.55).toFixed(2)} ${xm.toFixed(1)} ${(18+(a0+a1)*.275).toFixed(2)}`;
+    }
+    mMain.setAttribute('d',d1+' L1120 15');
+    mEcho.setAttribute('d',d2+' L1120 18');
+  }
+  function tick(now){
+    raf=0;if(document.hidden)return;
+    const steps=last?Math.min(4,Math.max(1,Math.round((now-last)/16.67))):1;last=now;
+    let e=0;
+    for(let s=0;s<steps;s++){
+      e=0;
+      for(let i=1;i<N-1;i++)V[i]=(V[i]+.24*(Y[i-1]+Y[i+1]-2*Y[i])-.024*Y[i])*.92;
+      for(let i=1;i<N-1;i++){Y[i]+=V[i];e+=Math.abs(Y[i])+Math.abs(V[i]);}
+    }
+    if(e<.12){Y.fill(0);V.fill(0);last=0;draw();return;}
+    draw();raf=requestAnimationFrame(tick);
+  }
+  $('hero').addEventListener('pointermove',e=>{
+    const now=performance.now();if(now-lm<55)return;
+    const r=mWrap.getBoundingClientRect();
+    if(Math.abs(e.clientY-(r.top+r.height/2))<64){
+      lm=now;
+      const p=(e.clientX-r.left)/r.width;
+      const i=Math.max(1,Math.min(N-2,Math.round(p*(N-1))));
+      const a=(e.movementY>=0?1:-1)*Math.min(3.2,Math.max(1,Math.abs(e.movementY)*.2));
+      V[i]+=a;if(i>1)V[i-1]+=a*.5;if(i<N-2)V[i+1]+=a*.5;
+      if(!raf){last=0;raf=requestAnimationFrame(tick);}
+    }
+  },{passive:true});
+  document.addEventListener('visibilitychange',()=>{if(document.hidden&&raf){cancelAnimationFrame(raf);raf=0;last=0;}});
+}
+})();
+</script>
+</body>
+</html>

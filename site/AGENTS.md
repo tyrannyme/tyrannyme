@@ -5,16 +5,17 @@ A single static page listing Tyranny's projects, served by Cloudflare Workers st
 ## Files
 
 - `public/index.html`: the whole page. CSS, icons, the lettering and one small script are inlined.
+- `public/spells.html`: the results behind the home page's Spells, at `tyranny.me/spells`.
 - `public/404.html`: self-contained not-found page, served by `not_found_handling`. No script.
 - `public/_headers`: CSP and caching.
-- `public/favicon.png`, `apple-touch-icon.png`, `og.jpg`: icons and the share image. None of them block rendering.
-- `csp.py`: allows the page's script in `_headers` by its hash.
+- `public/favicon.png`, `apple-touch-icon.png`, `og.jpg`, `og-spells.jpg`: icons and the share images. None of them block rendering.
+- `csp.py`: allows the pages' scripts in `_headers` by their hashes.
 - `wrangler.jsonc`: assets-only config, with custom domains for `tyranny.me` and `www.tyranny.me`.
 
 ## Run and deploy
 
 ```sh
-python3 csp.py    # after any change to the script, or the browser refuses to run it
+python3 csp.py    # after any change to a script, or the browser refuses to run it
 wrangler dev      # http://localhost:8787
 wrangler deploy
 ```
@@ -45,10 +46,11 @@ A black pool, white lettering, and red ripples that answer what the visitor does
 
 - **Lettering** is an inline SVG outline, so it needs no font.
 - **Project icons** come from each project's own repo: Minv's and Automedia's `site/public/favicon.svg`, Blossom's `public/icon.png`, Showby's `packages/web/icon.svg`, and CatKit's and Autoasset's `site/public/favicon.svg`.
+- **Spells** show real results only: how much of the job got done, without the spell and with it, on each model. A spell nobody has tested doesn't go on the page.
 - **Smaller projects** go in the Smaller list: a link to the repo and one line, no icon.
 
 ## Caching and security
 
 - The HTML is cached for 5 minutes with `stale-while-revalidate`, so returning visitors may see an update one visit late.
-- `style-src 'unsafe-inline'` is allowed because CSS is inlined. The one script is allowed by its hash; every other script is blocked.
+- `style-src 'unsafe-inline'` is allowed because CSS is inlined. Each page's one script is allowed by its hash; every other script is blocked.
 - `www.tyranny.me` serves the same page with a canonical link to `tyranny.me`. A real redirect needs a Cloudflare Redirect Rule.

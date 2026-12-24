@@ -1,8 +1,10 @@
 /*
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
-  Content-Security-Policy: default-src 'none'; script-src 'sha256-5UDHbNREdAMmkgzCnnXpVBMucLVo0LiKVWqVvxmVrrA='; img-src 'self' data:; style-src 'unsafe-inline'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'
+  Content-Security-Policy: default-src 'none'; script-src 'sha256-uT1tiLGagP42o2AQ/67kxI1U0Mn1P04x/5QUSobu1KQ=' 'sha256-LwwB8PEswFymo9jK2RgwElsUGhTOQcQFb2qxr5pA4tA='; img-src 'self' data:; style-src 'unsafe-inline'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'
 /
+  Cache-Control: public, max-age=300, stale-while-revalidate=604800
+/spells
   Cache-Control: public, max-age=300, stale-while-revalidate=604800
 /favicon.png
   Cache-Control: public, max-age=604800
