@@ -6,7 +6,7 @@ A single static page listing Tyranny's projects, served by Cloudflare Workers st
 
 - `public/index.html`: the whole page. CSS, icons, the lettering and one small script are inlined.
 - `public/spells.html`: the results behind the home page's Spells, at `tyranny.me/spells`.
-- `public/attention.html`: the essay "Who's waiting on me?", at `tyranny.me/attention`. No script. Essays get a page each and add nothing to the home page.
+- `public/attention.html`: the essay "Who's waiting on me?", at `tyranny.me/attention`. No script. Each essay gets its own page and one link in the home page's "Essays" line.
 - `public/palette.html`: "The same five colors, 49 times", at `tyranny.me/palette`. No script. Its photo, `shelters.webp`, loads after the text.
 - `public/loreproof.html`: "The dead can teach", about Loreproof's trial and tests, at `tyranny.me/loreproof`. No script.
 - `public/404.html`: self-contained not-found page, served by `not_found_handling`. No script.
