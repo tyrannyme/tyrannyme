@@ -10,6 +10,8 @@
   Cache-Control: public, max-age=300, stale-while-revalidate=604800
 /palette
   Cache-Control: public, max-age=300, stale-while-revalidate=604800
+/loreproof
+  Cache-Control: public, max-age=300, stale-while-revalidate=604800
 /shelters.webp
   Cache-Control: public, max-age=604800
 /favicon.png

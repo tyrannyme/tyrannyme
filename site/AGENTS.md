@@ -8,9 +8,10 @@ A single static page listing Tyranny's projects, served by Cloudflare Workers st
 - `public/spells.html`: the results behind the home page's Spells, at `tyranny.me/spells`.
 - `public/attention.html`: the essay "Who's waiting on me?", at `tyranny.me/attention`. No script. Essays get a page each and add nothing to the home page.
 - `public/palette.html`: "The same five colors, 49 times", at `tyranny.me/palette`. No script. Its photo, `shelters.webp`, loads after the text.
+- `public/loreproof.html`: "The dead can teach", about Loreproof's trial and tests, at `tyranny.me/loreproof`. No script.
 - `public/404.html`: self-contained not-found page, served by `not_found_handling`. No script.
 - `public/_headers`: CSP and caching.
-- `public/favicon.png`, `apple-touch-icon.png`, `og.jpg`, `og-spells.jpg`, `og-attention.jpg`, `og-palette.jpg`: icons and the share images. None of them block rendering.
+- `public/favicon.png`, `apple-touch-icon.png`, `og.jpg`, `og-spells.jpg`, `og-attention.jpg`, `og-palette.jpg`, `og-loreproof.jpg`: icons and the share images. None of them block rendering.
 - `csp.py`: allows the pages' scripts in `_headers` by their hashes.
 - `wrangler.jsonc`: assets-only config, with custom domains for `tyranny.me` and `www.tyranny.me`.
 
