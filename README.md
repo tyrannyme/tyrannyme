@@ -21,6 +21,8 @@ Tyranny makes free tools, mostly for people who work with AI agents. They run on
 
 **[CatKit](https://github.com/tyrannyme/catkit)**: A 3D studio you share with your agent. Build asset packs in Blender, review each version and export them with previews and a license. Free, for Linux and Windows. [catkit.tyranny.me](https://catkit.tyranny.me)
 
+**[Flesh](https://github.com/tyrannyme/flesh)**: 3D models from TypeScript. Your agent writes a script, and a GLB for your game and a picture of it come out. No window and no Blender. It runs on your computer.
+
 **[Autoasset](https://github.com/tyrannyme/autoasset)**: Every game asset you own, in one catalog. It searches the packs you've already downloaded, including the ones still in ZIPs, and shows each one's license. It runs on your computer. [autoasset.tyranny.me](https://autoasset.tyranny.me)
 
 ### Smaller ones
@@ -29,5 +31,7 @@ Tyranny makes free tools, mostly for people who work with AI agents. They run on
 - **[Loreproof](https://github.com/tyrannyme/loreproof)**: Keeps a fictional world consistent when many agents write into it.
 - **[Final Fantasy XIV mods](https://github.com/tyrannyme/ffxiv)**: Your phone tells you when the duty pops, and an AI companion that knows your game.
 - **[WoW: Forever addons](https://github.com/tyrannyme/wow)**: Fish with one key, sell your greys and repair by opening a vendor, and play bingo.
+- **[Prebuilt](https://github.com/tyrannyme/prebuilt)**: Compiles a Rust crate once and gives it to every other checkout on your computer. For Linux.
+- **[inside](https://github.com/tyrannyme/inside)**: Shows what's inside a program, and what could go.
 - **[said](https://github.com/tyrannyme/said)**: Search the messages you typed to your agents in T3 Code. For Linux.
 - **[clot](https://github.com/tyrannyme/clot)**: A map of what fills your disk. For Linux.

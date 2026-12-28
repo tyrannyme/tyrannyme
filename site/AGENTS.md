@@ -35,6 +35,8 @@ The page must render in one round trip: `index.html` stays under 14,000 bytes co
 - Everything is readable at first paint, and without the script. The script only adds motion.
 - New icons go inline: an SVG, or a WebP data URI of 2 KB or less.
 - Images keep `width` and `height` so nothing shifts while they load.
+- Text uses only sizes and weights the page already has: each new one delays the first paint.
+- Notes on the CSS go here, since a comment in the page costs bytes too. The arrow in Spells is drawn, because many system fonts have none.
 - Check the compressed size after edits: `brotli -q 5 -c public/index.html | wc -c`.
 
 ## The look
