@@ -7,27 +7,87 @@
 
 Tyranny makes free tools, mostly for people who work with AI agents. They run on your own machine, in your browser or on your own Cloudflare account.
 
-### Projects
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <a href="https://github.com/tyrannyme/minv"><img align="left" width="208" alt="Minv's folded-ribbon M, in its own blues" src=".github/exhibits/minv.png"></a>
+      <b><a href="https://github.com/tyrannyme/minv">Minv</a></b><br>
+      VS Code, minus everything you never open.<br>
+      <i>Linux and Windows.</i><br>
+      <a href="https://minv.tyranny.me">Website</a>
+    </td>
+    <td width="50%" valign="top">
+      <a href="https://github.com/tyrannyme/automedia"><img align="right" width="208" alt="Automedia's two arrows chasing each other round a square" src=".github/exhibits/automedia.png"></a>
+      <b><a href="https://github.com/tyrannyme/automedia">Automedia</a></b><br>
+      HTML in, video out.<br>
+      <i>Renders on your own machine.</i><br>
+      <a href="https://automedia.tyranny.me">Website</a>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <a href="https://github.com/tyrannyme/blossom"><img align="left" width="208" alt="Blossom's eight-petal flower" src=".github/exhibits/blossom.png"></a>
+      <b><a href="https://github.com/tyrannyme/blossom">Blossom</a></b><br>
+      A painting app for mouse, pen and touch.<br>
+      <i>In your browser, no account.</i><br>
+      <a href="https://blossom.tyranny.me">Website</a>
+    </td>
+    <td width="50%" valign="top">
+      <a href="https://github.com/tyrannyme/ntfy-orange"><img align="right" width="208" alt="An orange with a green bell hanging from its stem" src=".github/exhibits/orange.png"></a>
+      <b><a href="https://github.com/tyrannyme/ntfy-orange">ntfy-orange</a></b><br>
+      Push notifications to your phone.<br>
+      <i>Runs on Cloudflare's free plan and works with the ntfy app.</i>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <a href="https://github.com/tyrannyme/showby"><img align="left" width="208" alt="Showby's keycap with a 1 on it" src=".github/exhibits/showby.png"></a>
+      <b><a href="https://github.com/tyrannyme/showby">Showby</a></b><br>
+      Agents show you what they made and ask you one question.<br>
+      <i>On your machine or your own Cloudflare account.</i><br>
+      <a href="https://showby.tyranny.me">Website</a>
+    </td>
+    <td width="50%" valign="top">
+      <a href="https://github.com/tyrannyme/catkit"><img align="right" width="208" alt="CatKit's two stacked cat boxes" src=".github/exhibits/catkit.png"></a>
+      <b><a href="https://github.com/tyrannyme/catkit">CatKit</a></b><br>
+      A 3D studio you share with your agent.<br>
+      <i>Built on Blender. Linux and Windows.</i><br>
+      <a href="https://catkit.tyranny.me">Website</a>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <a href="https://github.com/tyrannyme/flesh"><img align="left" width="208" alt="The vintage racing car that Flesh makes from one of its example scripts" src=".github/exhibits/flesh.png"></a>
+      <b><a href="https://github.com/tyrannyme/flesh">Flesh</a></b><br>
+      3D models from TypeScript.<br>
+      <i>Your agent writes a script, a GLB comes out.</i>
+    </td>
+    <td width="50%" valign="top">
+      <a href="https://github.com/tyrannyme/autoasset"><img align="right" width="208" alt="Autoasset's crate, in red" src=".github/exhibits/autoasset.png"></a>
+      <b><a href="https://github.com/tyrannyme/autoasset">Autoasset</a></b><br>
+      Every game asset you own, in one catalog.<br>
+      <i>Even the ones still in ZIPs.</i><br>
+      <a href="https://autoasset.tyranny.me">Website</a>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <a href="https://github.com/tyrannyme/bloomoji"><img align="left" width="208" alt="The two big eyes from Bloomoji's name" src=".github/exhibits/bloomoji.png"></a>
+      <b><a href="https://github.com/tyrannyme/bloomoji">Bloomoji</a></b><br>
+      An emoji selector that opens in about 2 ms.<br>
+      <i>For KDE Plasma. Written in Blood.</i>
+    </td>
+    <td width="50%" valign="top">
+      <a href="https://github.com/tyrannyme/yapper"><img align="right" width="208" alt="Yapper's choir: a rabbit, a cat, a bird and two blobs, all singing" src=".github/exhibits/yapper.png"></a>
+      <b><a href="https://github.com/tyrannyme/yapper">Yapper</a></b><br>
+      Voices for games, in five sizes.<br>
+      <i>9 KB to 8 MB of plain C.</i>
+    </td>
+  </tr>
+</table>
 
-**[Minv](https://github.com/tyrannyme/minv)**: VS Code, minus everything you never open. Explorer, search, the terminal, Git and up to 256 submodules. Free, for Linux and Windows. [minv.tyranny.me](https://minv.tyranny.me)
+### In the storeroom
 
-**[Automedia](https://github.com/tyrannyme/automedia)**: HTML in, video out. A local engine that turns HTML, CSS and JavaScript into stills, animations and video. Everything renders on your own machine. [automedia.tyranny.me](https://automedia.tyranny.me)
-
-**[Blossom](https://github.com/tyrannyme/blossom)**: A painting app for mouse, pen and touch, with layers, masks and PSD files. It runs in the browser, needs no account, and keeps your work on your device. [blossom.tyranny.me](https://blossom.tyranny.me)
-
-**[ntfy-orange](https://github.com/tyrannyme/ntfy-orange)**: Push notifications to your phone. An ntfy-compatible server on Cloudflare Workers that fits in the free plan. The ntfy app and CLI work with it as-is, and agents can message you over MCP.
-
-**[Showby](https://github.com/tyrannyme/showby)**: One queue where AI agents show you what they made and ask one question about it. Your answer goes back to the agent that asked. It runs on your machine or your own Cloudflare account. [showby.tyranny.me](https://showby.tyranny.me)
-
-**[CatKit](https://github.com/tyrannyme/catkit)**: A 3D studio you share with your agent. Build asset packs in Blender, review each version and export them with previews and a license. Free, for Linux and Windows. [catkit.tyranny.me](https://catkit.tyranny.me)
-
-**[Flesh](https://github.com/tyrannyme/flesh)**: 3D models from TypeScript. Your agent writes a script, and a GLB for your game and a picture of it come out. No window and no Blender. It runs on your computer.
-
-**[Autoasset](https://github.com/tyrannyme/autoasset)**: Every game asset you own, in one catalog. It searches the packs you've already downloaded, including the ones still in ZIPs, and shows each one's license. It runs on your computer. [autoasset.tyranny.me](https://autoasset.tyranny.me)
-
-### Smaller ones
-
-- **[Yapper](https://github.com/tyrannyme/yapper)**: Voices for games, in five sizes from 9 KB to 8 MB of plain C.
 - **[Loreproof](https://github.com/tyrannyme/loreproof)**: Keeps a fictional world consistent when many agents write into it.
 - **[Final Fantasy XIV mods](https://github.com/tyrannyme/ffxiv)**: Your phone tells you when the duty pops, and an AI companion that knows your game.
 - **[WoW: Forever addons](https://github.com/tyrannyme/wow)**: Fish with one key, sell your greys and repair by opening a vendor, and play bingo.
