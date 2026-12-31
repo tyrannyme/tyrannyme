@@ -1,4 +1,4 @@
-<p align="center"><a href="https://tyranny.me"><img alt="Tyranny" src=".github/banner.jpg"></a></p>
+<p align="center"><a href="https://tyranny.me"><img alt="Tyranny" src=".github/banner.png"></a></p>
 
 <p align="center">
   <a href="https://tyranny.me"><picture><source media="(prefers-color-scheme: dark)" srcset="https://shieldcn.dev/badge/site-tyranny.me.svg?variant=outline&amp;size=sm&amp;font=geist&amp;logo=googlechrome&amp;mode=dark"><img alt="Website: tyranny.me" src="https://shieldcn.dev/badge/site-tyranny.me.svg?variant=outline&amp;size=sm&amp;font=geist&amp;logo=googlechrome&amp;mode=light"></picture></a>
