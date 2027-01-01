@@ -50,7 +50,7 @@ A black pool, white lettering, and red ripples that answer what the visitor does
 ## How the pieces are made
 
 - **Lettering** is an inline SVG outline, so it needs no font.
-- **Project icons** come from each project's own repo: Minv's and Automedia's `site/public/favicon.svg`, Blossom's `public/icon.png`, Showby's `packages/web/icon.svg`, and CatKit's and Autoasset's `site/public/favicon.svg`.
+- **Project icons** come from each project's own repo: Minv's `site/public/favicon.svg`, Blossom's `public/icon.png`, Showby's `packages/web/icon.svg`, and `site/public/automodel.svg`, `automedia.svg`, `autoasset.svg` and `automusic.svg` from any of those four.
 - **Spells** show real results only: how much of the job got done, without the spell and with it, on each model. A spell nobody has tested doesn't go on the page.
 - **Smaller projects** go in the Smaller list: a link to the repo and one line, no icon.
 

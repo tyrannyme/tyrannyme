@@ -78,7 +78,7 @@ h1{margin:0;font-size:15px;font-weight:400;line-height:0;position:relative;z-ind
 .proj{position:relative;display:grid;grid-template-columns:84px minmax(0,1fr);gap:0 26px;align-items:start}
 .proj:nth-child(1){grid-column:1 / 6}
 .proj:nth-child(2){grid-column:7 / 13;margin-top:52px}
-.proj:nth-child(3){grid-column:2 / 7}
+.proj:nth-child(3),.proj:nth-child(7){grid-column:2 / 7}
 .proj:nth-child(4){grid-column:8 / 13;margin-top:52px}
 .proj:nth-child(5){grid-column:1 / 6}
 .proj:nth-child(6){grid-column:7 / 13;margin-top:52px}
@@ -212,7 +212,7 @@ footer{margin-top:clamp(28px,4.5vh,52px);padding:20px 0 40px}
 @media (max-width:1060px){
   .wrap{width:min(940px,100% - 48px)}
   .projects{gap:40px 22px}
-  .proj:nth-child(1),.proj:nth-child(3),.proj:nth-child(5){grid-column:1 / 7}
+  .proj:nth-child(odd){grid-column:1 / 7}
   .proj:nth-child(2),.proj:nth-child(4),.proj:nth-child(6){grid-column:7 / 13;margin-top:34px}
   .smaller{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 32px}
   .smaller li:nth-child(n){margin-top:0}
@@ -384,7 +384,7 @@ footer{margin-top:clamp(28px,4.5vh,52px);padding:20px 0 40px}
 <li class="proj" data-station>
 <div class="well">
 <svg class="well-rings" viewBox="0 0 118 118" aria-hidden="true"><circle class="well-ring-out" cx="59" cy="59" r="54" fill="none" stroke-width="1" stroke-dasharray="104 14 78 10 120 14"/><circle class="well-ring-in" cx="59" cy="59" r="40" fill="none" stroke-width="1"/><path class="well-arc" d="M 32 30 A 40 40 0 0 1 86 30" fill="none" stroke-width="1.4" stroke-linecap="round"/><circle class="well-pulse" cx="59" cy="59" r="46" fill="none" stroke-width="1.25"/></svg>
-<a class="icon" href="https://automedia.tyranny.me" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><svg viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#0a0a0a"/><g transform="translate(13.5 13) scale(.0612)" fill="#f5f5f5"><path d="M0 0h604v470H502V108H162l73 85h-97L0 52z"/><path d="M0 175h101v359h340l-73-84h98l138 140v52H0z"/></g></svg></a>
+<a class="icon free" href="https://automedia.tyranny.me" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><svg viewBox="0 0 48 48"><path fill="#FFFFFF" fill-rule="evenodd" d="M0 0L0 12L12 0ZM0 48L31.5 48L48 31.5L48 0L18 0L0 18ZM14.7 10.71L32.19 21.6L14.7 32.49Z"/><path fill="#E8302C" fill-rule="evenodd" d="M48 31.5L31.5 48V31.5Z"/></svg></a>
 </div>
 <div class="proj-body">
 <div class="proj-meta"><span class="bridge" aria-hidden="true"></span><span class="proj-idx" aria-hidden="true">02</span><h3>Automedia</h3></div>
@@ -417,23 +417,34 @@ footer{margin-top:clamp(28px,4.5vh,52px);padding:20px 0 40px}
 <li class="proj" data-station>
 <div class="well">
 <svg class="well-rings" viewBox="0 0 118 118" aria-hidden="true"><circle class="well-ring-out" cx="59" cy="59" r="54" fill="none" stroke-width="1" stroke-dasharray="104 14 78 10 120 14"/><circle class="well-ring-in" cx="59" cy="59" r="40" fill="none" stroke-width="1"/><path class="well-arc" d="M 32 30 A 40 40 0 0 1 86 30" fill="none" stroke-width="1.4" stroke-linecap="round"/><circle class="well-pulse" cx="59" cy="59" r="46" fill="none" stroke-width="1.25"/></svg>
-<a class="icon free" href="https://catkit.tyranny.me" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><svg viewBox="0 0 128 128"><defs><linearGradient id="cb" x2=".15" y2="1"><stop stop-color="#9daaff"/><stop offset="1" stop-color="#7783ff"/></linearGradient><linearGradient id="cg" x2=".15" y2="1"><stop stop-color="#ffea80"/><stop offset="1" stop-color="#ffb52c"/></linearGradient></defs><g stroke="#191638" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round"><path fill="#5141c4" d="M5 74Q5 70 10 68L40 53L110 56L118 61Q122 64 122 70V95Q122 101 117 104L87 120Q83 122 76 122H17Q5 122 5 110Z"/><path fill="#a8bfff" d="M8 70L42 51L108 56L118 64L83 82Z"/><path stroke="#38309a" d="M98 79V89M108 74V84"/><path fill="url(#cb)" d="M5 110V61Q5 53 12 58L33 74H59L79 58Q86 53 86 61V110Q86 122 74 122H17Q5 122 5 110Z"/><path fill="none" stroke="#becdff" stroke-width="3" d="M10 82V64L31 79H60L81 64"/><path fill="none" stroke-width="6" d="M18 100Q24 89 30 100M61 100Q67 89 73 100"/><path fill="#191638" d="M39 101H52Q51 110 45.5 110T39 101Z"/><path fill="#f17c24" d="M21 22L46 9Q51 6 56 6H112Q122 6 122 16V44Q122 50 117 53L95 64Q93 65 83 65H69Z"/><path fill="#fff1a1" stroke="none" d="M24 23L48 10Q51 8.25 56 8.25H112Q117 8.25 119 12L90 30L45 32Z"/><path stroke="#cd4a1f" stroke-width="5" d="M104 23V34M113 18V29"/><path fill="url(#cg)" d="M17 53V12Q17 4 24 9L42 22H70L88 9Q95 4 95 12V53Q95 65 83 65H29Q17 65 17 53Z"/><path stroke="#fff9bc" stroke-width="3" fill="none" d="M22 27V15L40 27H72L90 15"/><path stroke-width="9" d="M35 41V47M77 41V47"/><path fill="none" d="M46 47Q50 54 56 47Q62 54 66 47"/></g></svg></a>
+<a class="icon free" href="https://automodel.tyranny.me" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><svg viewBox="0 0 48 48"><path fill="#FFFFFF" fill-rule="evenodd" d="M0 0L0 12L12 0ZM0 48L31.5 48L48 31.5L48 0L18 0L0 18ZM32.85 33.15L9.75 33.15L9.75 10.05L16.68 15.66L25.92 15.66L32.85 10.05ZM17.67 20.94L14.37 20.94L14.37 26.55L17.67 26.55ZM24.93 20.94L24.93 26.55L28.23 26.55L28.23 20.94Z"/><path fill="#FFD91A" fill-rule="evenodd" d="M48 31.5L31.5 48V31.5Z"/></svg></a>
 </div>
 <div class="proj-body">
-<div class="proj-meta"><span class="bridge" aria-hidden="true"></span><span class="proj-idx" aria-hidden="true">05</span><h3>CatKit</h3></div>
-<p>A 3D studio you share with your agent.</p>
-<div class="proj-links"><a class="site" href="https://catkit.tyranny.me" target="_blank" rel="noopener">catkit.tyranny.me</a><a class="src" href="https://github.com/tyrannyme/catkit" target="_blank" rel="noopener">Source</a></div>
+<div class="proj-meta"><span class="bridge" aria-hidden="true"></span><span class="proj-idx" aria-hidden="true">05</span><h3>Automodel</h3></div>
+<p>Make 3D models with your AI agent.</p>
+<div class="proj-links"><a class="site" href="https://automodel.tyranny.me" target="_blank" rel="noopener">automodel.tyranny.me</a><a class="src" href="https://github.com/tyrannyme/automodel" target="_blank" rel="noopener">Source</a></div>
 </div>
 </li>
 <li class="proj" data-station>
 <div class="well">
 <svg class="well-rings" viewBox="0 0 118 118" aria-hidden="true"><circle class="well-ring-out" cx="59" cy="59" r="54" fill="none" stroke-width="1" stroke-dasharray="104 14 78 10 120 14"/><circle class="well-ring-in" cx="59" cy="59" r="40" fill="none" stroke-width="1"/><path class="well-arc" d="M 32 30 A 40 40 0 0 1 86 30" fill="none" stroke-width="1.4" stroke-linecap="round"/><circle class="well-pulse" cx="59" cy="59" r="46" fill="none" stroke-width="1.25"/></svg>
-<a class="icon free" href="https://autoasset.tyranny.me" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><svg viewBox="0 0 100 100" stroke-linejoin="round"><polygon points="50,6 92,27 50,48 8,27" fill="#d39c58"/><polygon points="8,27 50,48 50,95 8,74" fill="#94652f"/><polygon points="50,48 92,27 92,74 50,95" fill="#b27b3d"/><g fill="none" stroke="#5e3d1b" stroke-width="5"><polygon points="13,34 45,50 45,85 13,69"/><polygon points="55,50 87,34 87,69 55,85"/><line x1="13" y1="34" x2="45" y2="85"/><line x1="87" y1="34" x2="55" y2="85"/></g><g fill="none" stroke="#2a1b0c" stroke-width="3"><polygon points="50,6 92,27 92,74 50,95 8,74 8,27"/><polyline points="8,27 50,48 92,27"/><line x1="50" y1="48" x2="50" y2="95"/></g></svg></a>
+<a class="icon free" href="https://autoasset.tyranny.me" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><svg viewBox="0 0 48 48"><path fill="#FFFFFF" fill-rule="evenodd" d="M0 0L0 12L12 0ZM0 48L31.5 48L48 31.5L48 0L18 0L0 18ZM9.75 10.05L32.85 10.05L32.85 33.15L9.75 33.15ZM16.68 13.35L21.3 17.97L25.92 13.35ZM13.05 26.22L17.67 21.6L13.05 16.98ZM21.3 25.23L16.68 29.85L25.92 29.85ZM29.55 16.98L24.93 21.6L29.55 26.22Z"/><path fill="#EBA04A" fill-rule="evenodd" d="M48 31.5L31.5 48V31.5Z"/></svg></a>
 </div>
 <div class="proj-body">
 <div class="proj-meta"><span class="bridge" aria-hidden="true"></span><span class="proj-idx" aria-hidden="true">06</span><h3>Autoasset</h3></div>
 <p>Every game asset you own, in one catalog.</p>
 <div class="proj-links"><a class="site" href="https://autoasset.tyranny.me" target="_blank" rel="noopener">autoasset.tyranny.me</a><a class="src" href="https://github.com/tyrannyme/autoasset" target="_blank" rel="noopener">Source</a></div>
+</div>
+</li>
+<li class="proj" data-station>
+<div class="well">
+<svg class="well-rings" viewBox="0 0 118 118" aria-hidden="true"><circle class="well-ring-out" cx="59" cy="59" r="54" fill="none" stroke-width="1" stroke-dasharray="104 14 78 10 120 14"/><circle class="well-ring-in" cx="59" cy="59" r="40" fill="none" stroke-width="1"/><path class="well-arc" d="M 32 30 A 40 40 0 0 1 86 30" fill="none" stroke-width="1.4" stroke-linecap="round"/><circle class="well-pulse" cx="59" cy="59" r="46" fill="none" stroke-width="1.25"/></svg>
+<a class="icon free" href="https://automusic.tyranny.me" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><svg viewBox="0 0 48 48"><path fill="#FFFFFF" fill-rule="evenodd" d="M0 0L0 12L12 0ZM0 48L31.5 48L48 31.5L48 0L18 0L0 18ZM14.7 12.69L32.85 9.06L32.85 28.86L29.55 32.49L22.95 32.49L22.95 27.54L25.59 24.9L29.22 24.9L29.22 16.65L18.33 18.795L18.33 30.84L15.03 34.47L8.43 34.47L8.43 29.52L11.07 26.88L14.7 26.88Z"/><path fill="#12B5A5" fill-rule="evenodd" d="M48 31.5L31.5 48V31.5Z"/></svg></a>
+</div>
+<div class="proj-body">
+<div class="proj-meta"><span class="bridge" aria-hidden="true"></span><span class="proj-idx" aria-hidden="true">07</span><h3>Automusic</h3></div>
+<p>Make music with your AI agent.</p>
+<div class="proj-links"><a class="site" href="https://automusic.tyranny.me" target="_blank" rel="noopener">automusic.tyranny.me</a><a class="src" href="https://github.com/tyrannyme/automusic" target="_blank" rel="noopener">Source</a></div>
 </div>
 </li>
 </ol>
