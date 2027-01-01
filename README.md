@@ -17,7 +17,7 @@ Tyranny makes free tools, mostly for people who work with AI agents. They run on
       <a href="https://minv.tyranny.me">Website</a>
     </td>
     <td width="50%" valign="top">
-      <a href="https://github.com/tyrannyme/automedia"><img align="right" width="208" alt="Automedia's two arrows chasing each other round a square" src=".github/exhibits/automedia.png"></a>
+      <a href="https://github.com/tyrannyme/automedia"><img align="right" width="208" alt="Automedia's sheet of paper with a play sign cut out and a red corner folded over" src=".github/exhibits/automedia.png"></a>
       <b><a href="https://github.com/tyrannyme/automedia">Automedia</a></b><br>
       HTML in, video out.<br>
       <i>Renders on your own machine.</i><br>
@@ -48,11 +48,11 @@ Tyranny makes free tools, mostly for people who work with AI agents. They run on
       <a href="https://showby.tyranny.me">Website</a>
     </td>
     <td width="50%" valign="top">
-      <a href="https://github.com/tyrannyme/catkit"><img align="right" width="208" alt="CatKit's two stacked cat boxes" src=".github/exhibits/catkit.png"></a>
-      <b><a href="https://github.com/tyrannyme/catkit">CatKit</a></b><br>
-      A 3D studio you share with your agent.<br>
-      <i>Built on Blender. Linux and Windows.</i><br>
-      <a href="https://catkit.tyranny.me">Website</a>
+      <a href="https://github.com/tyrannyme/automodel"><img align="right" width="208" alt="Automodel's sheet of paper with a cat's head cut out and a yellow corner folded over" src=".github/exhibits/automodel.png"></a>
+      <b><a href="https://github.com/tyrannyme/automodel">Automodel</a></b><br>
+      Make 3D models with your AI agent.<br>
+      <i>Windows, Linux and Mac.</i><br>
+      <a href="https://automodel.tyranny.me">Website</a>
     </td>
   </tr>
   <tr>
@@ -63,7 +63,7 @@ Tyranny makes free tools, mostly for people who work with AI agents. They run on
       <i>Your agent writes a script, a GLB comes out.</i>
     </td>
     <td width="50%" valign="top">
-      <a href="https://github.com/tyrannyme/autoasset"><img align="right" width="208" alt="Autoasset's crate, in red" src=".github/exhibits/autoasset.png"></a>
+      <a href="https://github.com/tyrannyme/autoasset"><img align="right" width="208" alt="Autoasset's sheet of paper with a crate cut out and an orange corner folded over" src=".github/exhibits/autoasset.png"></a>
       <b><a href="https://github.com/tyrannyme/autoasset">Autoasset</a></b><br>
       Every game asset you own, in one catalog.<br>
       <i>Even the ones still in ZIPs.</i><br>
@@ -82,6 +82,15 @@ Tyranny makes free tools, mostly for people who work with AI agents. They run on
       <b><a href="https://github.com/tyrannyme/yapper">Yapper</a></b><br>
       Voices for games, in five sizes.<br>
       <i>9 KB to 8 MB of plain C.</i>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <a href="https://github.com/tyrannyme/automusic"><img align="left" width="208" alt="Automusic's sheet of paper with two joined notes cut out and a green corner folded over" src=".github/exhibits/automusic.png"></a>
+      <b><a href="https://github.com/tyrannyme/automusic">Automusic</a></b><br>
+      Make music with your AI agent.<br>
+      <i>Windows, Linux and Mac.</i><br>
+      <a href="https://automusic.tyranny.me">Website</a>
     </td>
   </tr>
 </table>
