@@ -79,7 +79,7 @@ h1{margin:0;font-size:15px;font-weight:400;line-height:0;position:relative;z-ind
 .proj:nth-child(1){grid-column:1 / 6}
 .proj:nth-child(2){grid-column:7 / 13;margin-top:52px}
 .proj:nth-child(3),.proj:nth-child(7){grid-column:2 / 7}
-.proj:nth-child(4){grid-column:8 / 13;margin-top:52px}
+.proj:nth-child(4),.proj:nth-child(8){grid-column:8 / 13;margin-top:52px}
 .proj:nth-child(5){grid-column:1 / 6}
 .proj:nth-child(6){grid-column:7 / 13;margin-top:52px}
 
@@ -213,7 +213,7 @@ footer{margin-top:clamp(28px,4.5vh,52px);padding:20px 0 40px}
   .wrap{width:min(940px,100% - 48px)}
   .projects{gap:40px 22px}
   .proj:nth-child(odd){grid-column:1 / 7}
-  .proj:nth-child(2),.proj:nth-child(4),.proj:nth-child(6){grid-column:7 / 13;margin-top:34px}
+  .proj:nth-child(even){grid-column:7 / 13;margin-top:34px}
   .smaller{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 32px}
   .smaller li:nth-child(n){margin-top:0}
   .smaller li:nth-child(even){margin-top:14px}
@@ -445,6 +445,17 @@ footer{margin-top:clamp(28px,4.5vh,52px);padding:20px 0 40px}
 <div class="proj-meta"><span class="bridge" aria-hidden="true"></span><span class="proj-idx" aria-hidden="true">07</span><h3>Automusic</h3></div>
 <p>Make music with your AI agent.</p>
 <div class="proj-links"><a class="site" href="https://automusic.tyranny.me" target="_blank" rel="noopener">automusic.tyranny.me</a><a class="src" href="https://github.com/tyrannyme/automusic" target="_blank" rel="noopener">Source</a></div>
+</div>
+</li>
+<li class="proj" data-station>
+<div class="well">
+<svg class="well-rings" viewBox="0 0 118 118" aria-hidden="true"><circle class="well-ring-out" cx="59" cy="59" r="54" fill="none" stroke-width="1" stroke-dasharray="104 14 78 10 120 14"/><circle class="well-ring-in" cx="59" cy="59" r="40" fill="none" stroke-width="1"/><path class="well-arc" d="M 32 30 A 40 40 0 0 1 86 30" fill="none" stroke-width="1.4" stroke-linecap="round"/><circle class="well-pulse" cx="59" cy="59" r="46" fill="none" stroke-width="1.25"/></svg>
+<a class="icon" href="https://firecrest.tyranny.me" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><svg viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#f5f5f5"/><path d="M14 17h36v9H14zM14 38h36v9H14z" fill="#111"/><path d="M14 27.5h36v9H14z" fill="#f59300"/></svg></a>
+</div>
+<div class="proj-body">
+<div class="proj-meta"><span class="bridge" aria-hidden="true"></span><span class="proj-idx" aria-hidden="true">08</span><h3>Firecrest</h3></div>
+<p>She reads English aloud on one CPU core.</p>
+<div class="proj-links"><a class="site" href="https://firecrest.tyranny.me" target="_blank" rel="noopener">firecrest.tyranny.me</a><a class="src" href="https://github.com/tyrannyme/firecrest" target="_blank" rel="noopener">Source</a></div>
 </div>
 </li>
 </ol>

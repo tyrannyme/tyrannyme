@@ -11,6 +11,8 @@ A single static page listing Tyranny's projects, served by Cloudflare Workers st
 - `public/loreproof.html`: "The dead can teach", about Loreproof's trial and tests, at `tyranny.me/loreproof`. No script.
 - `public/404.html`: self-contained not-found page, served by `not_found_handling`. No script.
 - `public/_headers`: CSP and caching.
+- `public/sitemap.xml`: this site's pages with their dates, and the home page of every Tyranny site. Add a new site or page there.
+- `public/robots.txt`: names the sitemap. Cloudflare puts its own part in front of it.
 - `public/favicon.png`, `apple-touch-icon.png`, `og.jpg`, `og-spells.jpg`, `og-attention.jpg`, `og-palette.jpg`, `og-loreproof.jpg`: icons and the share images. None of them block rendering.
 - `csp.py`: allows the pages' scripts in `_headers` by their hashes.
 - `wrangler.jsonc`: assets-only config, with custom domains for `tyranny.me` and `www.tyranny.me`.
@@ -50,7 +52,7 @@ A black pool, white lettering, and red ripples that answer what the visitor does
 ## How the pieces are made
 
 - **Lettering** is an inline SVG outline, so it needs no font.
-- **Project icons** come from each project's own repo: Minv's `site/public/favicon.svg`, Blossom's `public/icon.png`, Showby's `packages/web/icon.svg`, and `site/public/automodel.svg`, `automedia.svg`, `autoasset.svg` and `automusic.svg` from any of those four.
+- **Project icons** come from each project's own repo: Minv's `site/public/favicon.svg`, Blossom's `public/icon.png`, Showby's `packages/web/icon.svg`, and `site/public/automodel.svg`, `automedia.svg`, `autoasset.svg` and `automusic.svg` from any of those four. Firecrest's three stripes are the mark in her `demo/index.html`.
 - **Spells** show real results only: how much of the job got done, without the spell and with it, on each model. A spell nobody has tested doesn't go on the page.
 - **Smaller projects** go in the Smaller list: a link to the repo and one line, no icon.
 
